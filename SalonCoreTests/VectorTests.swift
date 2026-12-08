@@ -185,3 +185,137 @@ final class PaletteVectorTests: XCTestCase {
         }
     }
 }
+
+// MARK: - Storage, schedule, health and text vectors (schedule.json, backoff.json, health.json, text.json, settings.json)
+
+final class ScheduleVectorTests: XCTestCase {
+    func testScheduleVectors() {
+        for c in Vectors.load("schedule") {
+            let input = c.input
+            guard let zoneName = input["timeZone"] as? String, let zone = TimeZone(identifier: zoneName) else {
+                XCTFail("\(c.name): bad timeZone"); continue
+            }
+            guard let frequency = ChangeFrequency(rawValue: input["frequency"] as? String ?? "") else {
+                XCTFail("\(c.name): bad frequency"); continue
+            }
+            let time = input["time"] as? [String: Any] ?? [:]
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = zone
+            let schedule = ChangeSchedule(frequency: frequency,
+                                          time: TimeOfDay(hour: (time["hour"] as? Int) ?? -1, minute: (time["minute"] as? Int) ?? -1),
+                                          calendar: calendar)
+            let lastChange = (input["lastChange"] as? String).map(Vectors.date)
+            let notBefore = (input["notBefore"] as? String).map(Vectors.date)
+            let now = (input["now"] as? String).map(Vectors.date)
+
+            let fn = input["fn"] as? String ?? ""
+            switch fn {
+            case "dueDate":
+                let due = schedule.dueDate(lastChange: lastChange, notBefore: notBefore)
+                if c.expected is NSNull {
+                    XCTAssertNil(due, c.name)
+                } else if let text = c.expected as? String, text == "distantPast" {
+                    XCTAssertEqual(due, Date.distantPast, c.name)
+                } else {
+                    XCTAssertEqual(due, Vectors.date(c.expected as? String ?? ""), c.name)
+                }
+            case "isChangeDue":
+                guard let now else { XCTFail("\(c.name): missing now"); continue }
+                XCTAssertEqual(schedule.isChangeDue(lastChange: lastChange, notBefore: notBefore, now: now), c.expected as? Bool, c.name)
+            case "nextTime":
+                guard let now else { XCTFail("\(c.name): missing now"); continue }
+                XCTAssertEqual(schedule.nextTime(after: now), Vectors.date(c.expected as? String ?? ""), c.name)
+            default:
+                XCTFail("\(c.name): unknown fn \(fn)")
+            }
+        }
+    }
+}
+
+final class BackoffVectorTests: XCTestCase {
+    func testBackoffVectors() {
+        for c in Vectors.load("backoff") {
+            let failures = (c.input["failures"] as? Int) ?? -999
+            XCTAssertNear((c.expected as? Double) ?? .nan, RetryBackoff.delay(afterFailures: failures), c.tolerance, c.name)
+        }
+    }
+}
+
+final class HealthVectorTests: XCTestCase {
+    func testHealthVectors() {
+        for c in Vectors.load("health") {
+            var health = SourceHealth()
+            for event in c.input["events"] as? [[String: Any]] ?? [] {
+                let latency = event["latency"] as? Double
+                switch event["event"] as? String {
+                case "success":
+                    health.recordSuccess(latency: latency ?? .nan)
+                case "failure":
+                    health.recordFailure(SourceError.http(status: 500), latency: latency)
+                default:
+                    XCTFail("\(c.name): unknown event")
+                }
+            }
+            let expected = c.expected as? [String: Any] ?? [:]
+            XCTAssertEqual(health.status.rawValue, expected["status"] as? String, "\(c.name) status")
+            XCTAssertEqual(health.consecutiveFailures, expected["consecutiveFailures"] as? Int, "\(c.name) consecutiveFailures")
+            XCTAssertEqual(health.lastError != nil, expected["hasError"] as? Bool, "\(c.name) hasError")
+            if let latency = expected["lastLatency"] as? Double {
+                XCTAssertNear(latency, health.lastLatency ?? .nan, c.tolerance, "\(c.name) lastLatency")
+            } else {
+                XCTAssertNil(health.lastLatency, "\(c.name) lastLatency")
+            }
+        }
+    }
+}
+
+final class TextVectorTests: XCTestCase {
+    func testTextVectors() {
+        for c in Vectors.load("text") {
+            let value = c.input["value"] as? String
+            let fn = c.input["fn"] as? String ?? ""
+            switch fn {
+            case "plain":
+                XCTAssertEqual(Text.plain(value), c.expected as? String, c.name)
+            case "splitArtist":
+                let expected = c.expected as? [String: Any] ?? [:]
+                let split = Text.splitArtist(value)
+                XCTAssertEqual(split.name, expected["name"] as? String, "\(c.name) name")
+                XCTAssertEqual(split.details, expected["details"] as? String, "\(c.name) details")
+            case "years":
+                XCTAssertEqual(Text.years(in: value), (c.expected as? [Int]) ?? [-1], c.name)
+            case "artistDetails":
+                let expected = c.expected as? [String: Any] ?? [:]
+                let details = ArtistDetails(value)
+                XCTAssertEqual(details.lifespan, expected["lifespan"] as? String, "\(c.name) lifespan")
+                XCTAssertEqual(details.nationality, expected["nationality"] as? String, "\(c.name) nationality")
+            case "csvField":
+                XCTAssertEqual(FavoritesExporter.csvField(value), c.expected as? String, c.name)
+            default:
+                XCTFail("\(c.name): unknown fn \(fn)")
+            }
+        }
+    }
+}
+
+/// Decodes each raw document, re-encodes the settings with JSONEncoder.salon and compares the whole tree with
+/// `expected`. `"nextShortcut": "platformDefault"` stands for this platform's `GlobalShortcut.defaultNext`.
+final class SettingsVectorTests: XCTestCase {
+    func testSettingsVectors() throws {
+        let platformDefault = try JSONSerialization.jsonObject(with: JSONEncoder.salon.encode(GlobalShortcut.defaultNext))
+        for c in Vectors.load("settings") {
+            guard let document = c.input["document"] else { XCTFail("\(c.name): missing document"); continue }
+            guard var expected = c.expected as? [String: Any] else { XCTFail("\(c.name): expected is not an object"); continue }
+            if expected["nextShortcut"] as? String == "platformDefault" { expected["nextShortcut"] = platformDefault }
+            do {
+                let settings = try JSONDecoder.salon.decode(AppSettings.self, from: Vectors.data(document))
+                let encoded = try JSONEncoder.salon.encode(settings)
+                let actual = try JSONSerialization.jsonObject(with: encoded) as? NSDictionary
+                XCTAssertEqual(actual, expected as NSDictionary,
+                               "\(c.name): got \(String(decoding: encoded, as: UTF8.self))")
+            } catch {
+                XCTFail("\(c.name): \(error)")
+            }
+        }
+    }
+}
