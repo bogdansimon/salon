@@ -431,7 +431,7 @@ public sealed partial class AppModel : INotifyPropertyChanged
                 return;
             }
 
-            history = [.. history, .. entries];
+            history = history.Concat(entries).ToList();
             shownIds.UnionWith(entries.Select(entry => entry.Artwork.Id));
             state.CurrentEntryIds = entries.Select(entry => entry.Id).ToList();
             MarkChanged();
