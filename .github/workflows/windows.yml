@@ -100,6 +100,40 @@ jobs:
           if (@(Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=Salon Test').Count) { throw 'Test certificate still trusted after uninstall.' }
           Write-Host 'Install, start and uninstall: OK'
 
+  store:
+    name: Store package (x64 + arm64 bundle)
+    needs: core-tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      # Runs only once windows/packaging/store-identity.json holds the Partner Center identity.
+      - name: Check the Store identity
+        id: identity
+        shell: pwsh
+        run: |
+          $identity = Get-Content windows/packaging/store-identity.json -Raw | ConvertFrom-Json
+          $enabled = [bool]"$($identity.name)".Trim()
+          if (-not $enabled) { Write-Host 'store-identity.json is empty: no Store package for this run.' }
+          "enabled=$($enabled.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+      - uses: actions/setup-dotnet@v4
+        if: steps.identity.outputs.enabled == 'true'
+        with:
+          global-json-file: windows/global.json
+      - name: Build the Store bundle
+        id: build
+        if: steps.identity.outputs.enabled == 'true'
+        shell: pwsh
+        run: ./windows/packaging/build-store.ps1 -BuildNumber ${{ github.run_number }} -OutDir "${{ runner.temp }}\salon-store"
+      - name: Upload the Store bundle
+        if: steps.identity.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.path }}
+          retention-days: 90
+          if-no-files-found: error
+
   release:
     name: Pre-release (win-v* tags)
     if: startsWith(github.ref, 'refs/tags/win-v')

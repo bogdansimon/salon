@@ -61,6 +61,10 @@ If the workflow can't be used, build the packages in Visual Studio 2022 or later
 
 When it runs unpackaged (a plain `dotnet run`), Salon keeps its data in `%LOCALAPPDATA%\Salon`; packaged, in the package's `LocalState` folder.
 
+## Microsoft Store (hidden listing)
+
+The test build above is blocked when Smart App Control is on, because its certificate is self-made. The Store signs packages with Microsoft's certificate, so the Store version runs anywhere. Salon has a hidden Store listing (direct link only) for that reason. `packaging/build-store.ps1` builds the unsigned `Salon.msixbundle` to upload; CI runs it on every push once `packaging/store-identity.json` is filled in. The setup, the submission answers and the listing text are in [docs/store-listing.md](../docs/store-listing.md).
+
 ## Keeping both apps in step
 
 Change `docs/behaviour.md` and the vectors in `SalonCoreTests/Fixtures/Vectors/` first, then both codebases. Both the Windows and the macOS workflows must be green to merge.
