@@ -4,7 +4,10 @@ import XCTest
 /// If this fails, run `python3 scripts/scrub-fixtures.py`.
 final class FixtureHygieneTests: XCTestCase {
     private func fixtureTexts() throws -> [(String, String)] {
-        let urls = try FileManager.default.contentsOfDirectory(at: Fixtures.directory, includingPropertiesForKeys: nil)
+        // Every file, including the shared test vectors in Fixtures/Vectors.
+        let enumerator = FileManager.default.enumerator(at: Fixtures.directory, includingPropertiesForKeys: [.isRegularFileKey])
+        let urls = (enumerator?.allObjects as? [URL] ?? [])
+            .filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true }
         XCTAssertFalse(urls.isEmpty)
         return try urls.map { ($0.lastPathComponent, try String(contentsOf: $0, encoding: .utf8)) }
     }
