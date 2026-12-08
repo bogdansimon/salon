@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/Main states 1–3: the work on its plate, then the wall label. -->
+<UserControl
+    x:Class="Salon.App.Views.Card.IdleCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Salon.App.Views.Components">
+    <StackPanel>
+        <Grid Height="{StaticResource SalonCardPlateHeight}" Background="{ThemeResource SalonMatBrush}">
+            <components:ArtworkPlate x:Name="Plate" />
+        </Grid>
+        <components:WallLabel x:Name="Label" Padding="{StaticResource SalonCardPadding}" />
+    </StackPanel>
+</UserControl>

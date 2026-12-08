@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/SettingsAbout: the version, the tagline, credits and the non-affiliation line. -->
+<UserControl
+    x:Class="Salon.App.Views.Settings.AboutPane"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Padding="40,28,40,32" Spacing="24">
+        <StackPanel Orientation="Horizontal" Spacing="22">
+            <Image
+                Width="88"
+                Height="88"
+                VerticalAlignment="Center"
+                Source="ms-appx:///Assets/AppIcon.png"
+                AutomationProperties.AccessibilityView="Raw" />
+            <StackPanel VerticalAlignment="Center" Spacing="4">
+                <TextBlock Style="{StaticResource SalonDisplayTextStyle}" Text="Salon" />
+                <TextBlock x:Name="VersionText" Style="{StaticResource SalonMetadataTextStyle}" />
+                <TextBlock
+                    MaxWidth="420"
+                    Margin="0,4,0,0"
+                    Style="{StaticResource SalonTaglineTextStyle}"
+                    Text="Your desktop as a gallery, hung from the world’s open collections." />
+            </StackPanel>
+        </StackPanel>
+        <HyperlinkButton x:Name="GitHubLink" Content="Source on GitHub ↗" Style="{StaticResource SalonLinkButtonStyle}" />
+
+        <StackPanel Spacing="{StaticResource SalonSpaceGroup}">
+            <TextBlock Margin="4,0,4,0" Style="{StaticResource SalonLabelTextStyle}" Text="WITH THANKS TO" />
+            <Border Style="{StaticResource SalonGroupStyle}">
+                <StackPanel x:Name="CreditList" />
+            </Border>
+            <TextBlock
+                Margin="4,4,4,0"
+                Style="{StaticResource SalonHelpTextStyle}"
+                Text="Images are shown under each museum’s open-access terms. Salon is a personal project and is not affiliated with any museum." />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

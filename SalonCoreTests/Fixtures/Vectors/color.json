@@ -1,0 +1,531 @@
+[
+  {
+    "name": "oklab #7A5C22",
+    "input": {
+      "fn": "oklab",
+      "hex": "#7A5C22"
+    },
+    "expected": {
+      "l": 0.49413664495656134,
+      "a": 0.013322570342860718,
+      "b": 0.0829797788747515
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #D2AB45",
+    "input": {
+      "fn": "oklab",
+      "hex": "#D2AB45"
+    },
+    "expected": {
+      "l": 0.7575858077858107,
+      "a": 0.004843329363766691,
+      "b": 0.12666411339356476
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #3E5B8E",
+    "input": {
+      "fn": "oklab",
+      "hex": "#3E5B8E"
+    },
+    "expected": {
+      "l": 0.47267177898491586,
+      "a": -0.01395034218222363,
+      "b": -0.08895587791746673
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #FF0000",
+    "input": {
+      "fn": "oklab",
+      "hex": "#FF0000"
+    },
+    "expected": {
+      "l": 0.6279553606145515,
+      "a": 0.22486306106597398,
+      "b": 0.12584629853073503
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #00FF00",
+    "input": {
+      "fn": "oklab",
+      "hex": "#00FF00"
+    },
+    "expected": {
+      "l": 0.8664396115356692,
+      "a": -0.2338875741879073,
+      "b": 0.17949847989672973
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #0000FF",
+    "input": {
+      "fn": "oklab",
+      "hex": "#0000FF"
+    },
+    "expected": {
+      "l": 0.4520137183853428,
+      "a": -0.03245698416876386,
+      "b": -0.31152814767837517
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #FFFFFF",
+    "input": {
+      "fn": "oklab",
+      "hex": "#FFFFFF"
+    },
+    "expected": {
+      "l": 0.9999999934735462,
+      "a": 8.095285553011422e-11,
+      "b": 3.727390762708893e-08
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #000000",
+    "input": {
+      "fn": "oklab",
+      "hex": "#000000"
+    },
+    "expected": {
+      "l": 0.0,
+      "a": 0.0,
+      "b": 0.0
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #1E150F",
+    "input": {
+      "fn": "oklab",
+      "hex": "#1E150F"
+    },
+    "expected": {
+      "l": 0.20513368611469562,
+      "a": 0.010685266677586583,
+      "b": 0.015327362924425075
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklab #A8BFCD",
+    "input": {
+      "fn": "oklab",
+      "hex": "#A8BFCD"
+    },
+    "expected": {
+      "l": 0.7917484938704474,
+      "a": -0.018600937084068736,
+      "b": -0.026135127008852677
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #7A5C22",
+    "input": {
+      "fn": "oklch",
+      "hex": "#7A5C22"
+    },
+    "expected": {
+      "l": 0.49413664495656134,
+      "c": 0.08404245702407281,
+      "h": 80.87888731979977
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #D2AB45",
+    "input": {
+      "fn": "oklch",
+      "hex": "#D2AB45"
+    },
+    "expected": {
+      "l": 0.7575858077858107,
+      "c": 0.12675667817162045,
+      "h": 87.81021478086818
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #3E5B8E",
+    "input": {
+      "fn": "oklch",
+      "hex": "#3E5B8E"
+    },
+    "expected": {
+      "l": 0.47267177898491586,
+      "c": 0.09004310225146829,
+      "h": 261.0872864550972
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #FF0000",
+    "input": {
+      "fn": "oklch",
+      "hex": "#FF0000"
+    },
+    "expected": {
+      "l": 0.6279553606145515,
+      "c": 0.25768330773615666,
+      "h": 29.233885192342626
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #2B8C5E",
+    "input": {
+      "fn": "oklch",
+      "hex": "#2B8C5E"
+    },
+    "expected": {
+      "l": 0.5719590897519206,
+      "c": 0.1146813332440177,
+      "h": 158.48954276522934
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "oklch #A8BFCD",
+    "input": {
+      "fn": "oklch",
+      "hex": "#A8BFCD"
+    },
+    "expected": {
+      "l": 0.7917484938704474,
+      "c": 0.032078649039109244,
+      "h": 234.55971652602568
+    },
+    "tolerance": 1e-06
+  },
+  {
+    "name": "round trip #7A5C22",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#7A5C22"
+    },
+    "expected": "#7A5C22"
+  },
+  {
+    "name": "round trip #D2AB45",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#D2AB45"
+    },
+    "expected": "#D2AB45"
+  },
+  {
+    "name": "round trip #3E5B8E",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#3E5B8E"
+    },
+    "expected": "#3E5B8E"
+  },
+  {
+    "name": "round trip #FF0000",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#FF0000"
+    },
+    "expected": "#FF0000"
+  },
+  {
+    "name": "round trip #00FF00",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#00FF00"
+    },
+    "expected": "#00FF00"
+  },
+  {
+    "name": "round trip #0000FF",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#0000FF"
+    },
+    "expected": "#0000FF"
+  },
+  {
+    "name": "round trip #FFFFFF",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#FFFFFF"
+    },
+    "expected": "#FFFFFF"
+  },
+  {
+    "name": "round trip #000000",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#000000"
+    },
+    "expected": "#000000"
+  },
+  {
+    "name": "round trip #808080",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#808080"
+    },
+    "expected": "#808080"
+  },
+  {
+    "name": "round trip #E9E4DA",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#E9E4DA"
+    },
+    "expected": "#E9E4DA"
+  },
+  {
+    "name": "round trip #2B2825",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#2B2825"
+    },
+    "expected": "#2B2825"
+  },
+  {
+    "name": "round trip #010203",
+    "input": {
+      "fn": "roundTrip",
+      "hex": "#010203"
+    },
+    "expected": "#010203"
+  },
+  {
+    "name": "oklch to hex l=0.45 c=0.08 h=85.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.45,
+      "c": 0.08,
+      "h": 85.0
+    },
+    "expected": "#6A5118"
+  },
+  {
+    "name": "oklch to hex l=0.78 c=0.08 h=85.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.78,
+      "c": 0.08,
+      "h": 85.0
+    },
+    "expected": "#CFB47C"
+  },
+  {
+    "name": "oklch to hex l=0.6 c=0.1 h=250.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.6,
+      "c": 0.1,
+      "h": 250.0
+    },
+    "expected": "#4F84BA"
+  },
+  {
+    "name": "oklch to hex l=0.9 c=0.035 h=30.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.9,
+      "c": 0.035,
+      "h": 30.0
+    },
+    "expected": "#F5D6D0"
+  },
+  {
+    "name": "oklch to hex l=0.27 c=0.02 h=200.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.27,
+      "c": 0.02,
+      "h": 200.0
+    },
+    "expected": "#1B292A"
+  },
+  {
+    "name": "oklch to hex l=0.7 c=0.4 h=150.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.7,
+      "c": 0.4,
+      "h": 150.0
+    },
+    "expected": "#00D600"
+  },
+  {
+    "name": "oklch to hex l=0.5 c=0.0 h=0.0",
+    "input": {
+      "fn": "lchToHex",
+      "l": 0.5,
+      "c": 0.0,
+      "h": 0.0
+    },
+    "expected": "#636363"
+  },
+  {
+    "name": "oklab to hex l=0.5 a=0.0 b=0.0 (clamped)",
+    "input": {
+      "fn": "labToHex",
+      "l": 0.5,
+      "a": 0.0,
+      "b": 0.0
+    },
+    "expected": "#636363"
+  },
+  {
+    "name": "oklab to hex l=1.2 a=0.0 b=0.0 (clamped)",
+    "input": {
+      "fn": "labToHex",
+      "l": 1.2,
+      "a": 0.0,
+      "b": 0.0
+    },
+    "expected": "#FFFFFF"
+  },
+  {
+    "name": "oklab to hex l=-0.1 a=0.0 b=0.0 (clamped)",
+    "input": {
+      "fn": "labToHex",
+      "l": -0.1,
+      "a": 0.0,
+      "b": 0.0
+    },
+    "expected": "#000000"
+  },
+  {
+    "name": "oklab to hex l=0.6 a=0.3 b=-0.3 (clamped)",
+    "input": {
+      "fn": "labToHex",
+      "l": 0.6,
+      "a": 0.3,
+      "b": -0.3
+    },
+    "expected": "#D600FF"
+  },
+  {
+    "name": "autoMat dark umber edge #1E150F",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#1E150F"
+    },
+    "expected": "#312D2B"
+  },
+  {
+    "name": "autoMat light sky edge #A8BFCD",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#A8BFCD"
+    },
+    "expected": "#DEE6EB"
+  },
+  {
+    "name": "autoMat saturated red edge #D01010",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#D01010"
+    },
+    "expected": "#FBDCD8"
+  },
+  {
+    "name": "autoMat saturated blue edge #1030E0",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#1030E0"
+    },
+    "expected": "#171F30"
+  },
+  {
+    "name": "autoMat near-white edge #F4F1EA",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#F4F1EA"
+    },
+    "expected": "#D8D7D5"
+  },
+  {
+    "name": "autoMat very dark edge #050505",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#050505"
+    },
+    "expected": "#2E2E2E"
+  },
+  {
+    "name": "autoMat mid ochre edge #B08A3A",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#B08A3A"
+    },
+    "expected": "#F0E3CB"
+  },
+  {
+    "name": "autoMat dark brown edge takes the deep range lower end #4A3B2A",
+    "input": {
+      "fn": "autoMat",
+      "edge": "#4A3B2A"
+    },
+    "expected": "#231E19"
+  },
+  {
+    "name": "matColor neutral dark",
+    "input": {
+      "fn": "matColor",
+      "style": "neutral",
+      "edge": "#000000",
+      "darkAppearance": true
+    },
+    "expected": "#2B2825"
+  },
+  {
+    "name": "matColor neutral light",
+    "input": {
+      "fn": "matColor",
+      "style": "neutral",
+      "edge": "#000000",
+      "darkAppearance": false
+    },
+    "expected": "#E9E4DA"
+  },
+  {
+    "name": "matColor custom",
+    "input": {
+      "fn": "matColor",
+      "style": "custom",
+      "color": "#3A5F7D",
+      "edge": "#D01010",
+      "darkAppearance": true
+    },
+    "expected": "#3A5F7D"
+  },
+  {
+    "name": "matColor auto uses the edge",
+    "input": {
+      "fn": "matColor",
+      "style": "auto",
+      "edge": "#1E150F",
+      "darkAppearance": false
+    },
+    "expected": "#312D2B"
+  },
+  {
+    "name": "matColor auto ignores appearance",
+    "input": {
+      "fn": "matColor",
+      "style": "auto",
+      "edge": "#A8BFCD",
+      "darkAppearance": true
+    },
+    "expected": "#DEE6EB"
+  }
+]

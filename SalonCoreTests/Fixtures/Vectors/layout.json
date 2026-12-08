@@ -1,0 +1,670 @@
+[
+  {
+    "name": "crop 16:10 on 16:10",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 16000,
+        "height": 10000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop 3:2 landscape",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 3000,
+        "height": 2000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.0625,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop 4:3 landscape",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 4000,
+        "height": 3000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.16666666666666674,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop 3:4 portrait",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.53125,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop square",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 1000,
+        "height": 1000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.375,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop landscape on portrait display",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 16000,
+        "height": 10000
+      },
+      "display": {
+        "width": 1800,
+        "height": 2880
+      }
+    },
+    "expected": 0.609375,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "crop zero-height image",
+    "input": {
+      "fn": "cropFraction",
+      "image": {
+        "width": 100,
+        "height": 0
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.0,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "fill 4000 square on 2880x1800",
+    "input": {
+      "fn": "fillScale",
+      "image": {
+        "width": 4000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.72,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "fill 16:10 needing 1.44x on 5K",
+    "input": {
+      "fn": "fillScale",
+      "image": {
+        "width": 3552,
+        "height": 2220
+      },
+      "display": {
+        "width": 5120,
+        "height": 3200
+      }
+    },
+    "expected": 1.4414414414414414,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "fill portrait on 2880x1800",
+    "input": {
+      "fn": "fillScale",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": 0.96,
+    "tolerance": 1e-09
+  },
+  {
+    "name": "fill zero-size image",
+    "input": {
+      "fn": "fillScale",
+      "image": {
+        "width": 0,
+        "height": 0
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    "expected": "Infinity"
+  },
+  {
+    "name": "16:10 auto is full-bleed",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 16000,
+        "height": 10000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "3:2 auto is full-bleed",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 3000,
+        "height": 2000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "4:3 auto goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 4000,
+        "height": 3000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "3:4 portrait auto goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "square auto goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 1000,
+        "height": 1000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "12% boundary is full-bleed",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 14081,
+        "height": 10000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "just past the 12% boundary goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 14080,
+        "height": 10000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "auto"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "whole always uses the mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 16000,
+        "height": 10000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "whole"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "fill crops a square",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 4000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "fill"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "fill crops a portrait",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "fill"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "fill still avoids blur on 5K",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 2000,
+        "height": 2000
+      },
+      "display": {
+        "width": 5120,
+        "height": 3200
+      },
+      "fit": "fill"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "too small for full-bleed goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 3552,
+        "height": 2220
+      },
+      "display": {
+        "width": 5120,
+        "height": 3200
+      },
+      "fit": "auto"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "upscale of exactly 1.15 is full-bleed",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 2000,
+        "height": 1000
+      },
+      "display": {
+        "width": 2300,
+        "height": 1150
+      },
+      "fit": "fill"
+    },
+    "expected": "fullBleed"
+  },
+  {
+    "name": "upscale just over 1.15 goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 2000,
+        "height": 1000
+      },
+      "display": {
+        "width": 2302,
+        "height": 1151
+      },
+      "fit": "fill"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "zero-size image goes on mat",
+    "input": {
+      "fn": "presentation",
+      "image": {
+        "width": 0,
+        "height": 0
+      },
+      "display": {
+        "width": 2880,
+        "height": 1800
+      },
+      "fit": "fill"
+    },
+    "expected": "mat"
+  },
+  {
+    "name": "portrait medium under a menu bar",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 2880,
+        "height": 1800
+      },
+      "topInset": 74,
+      "bottomInset": 0,
+      "margin": "medium"
+    },
+    "expected": {
+      "x": 948,
+      "y": 267,
+      "width": 984,
+      "height": 1312
+    }
+  },
+  {
+    "name": "landscape large margin",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 4000,
+        "height": 3000
+      },
+      "canvas": {
+        "width": 2880,
+        "height": 1800
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "large"
+    },
+    "expected": {
+      "x": 648,
+      "y": 285,
+      "width": 1584,
+      "height": 1188
+    }
+  },
+  {
+    "name": "portrait large margin",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 3840,
+        "height": 2160
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "large"
+    },
+    "expected": {
+      "x": 1385,
+      "y": 342,
+      "width": 1069,
+      "height": 1426
+    }
+  },
+  {
+    "name": "flush fills the visible height",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 2880,
+        "height": 1800
+      },
+      "topInset": 74,
+      "bottomInset": 0,
+      "margin": "none"
+    },
+    "expected": {
+      "x": 793,
+      "y": 74,
+      "width": 1295,
+      "height": 1726
+    }
+  },
+  {
+    "name": "flush keeps clear of the dock",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 2880,
+        "height": 1800
+      },
+      "topInset": 74,
+      "bottomInset": 140,
+      "margin": "none"
+    },
+    "expected": {
+      "x": 845,
+      "y": 74,
+      "width": 1190,
+      "height": 1586
+    }
+  },
+  {
+    "name": "top and bottom insets",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 3000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 3840,
+        "height": 2160
+      },
+      "topInset": 50,
+      "bottomInset": 96,
+      "margin": "medium"
+    },
+    "expected": {
+      "x": 1346,
+      "y": 275,
+      "width": 1148,
+      "height": 1531
+    }
+  },
+  {
+    "name": "too-small source never upscales",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 1500,
+        "height": 2000
+      },
+      "canvas": {
+        "width": 5120,
+        "height": 2880
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "small"
+    },
+    "expected": {
+      "x": 1810,
+      "y": 409,
+      "width": 1500,
+      "height": 2000
+    }
+  },
+  {
+    "name": "too-small source on an odd-width canvas rounds half away from zero",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 1500,
+        "height": 2000
+      },
+      "canvas": {
+        "width": 5121,
+        "height": 2880
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "small"
+    },
+    "expected": {
+      "x": 1811,
+      "y": 409,
+      "width": 1500,
+      "height": 2000
+    }
+  },
+  {
+    "name": "wide work capped at 80% width",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 30000,
+        "height": 10000
+      },
+      "canvas": {
+        "width": 2880,
+        "height": 1800
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "small"
+    },
+    "expected": {
+      "x": 288,
+      "y": 480,
+      "width": 2304,
+      "height": 768
+    }
+  },
+  {
+    "name": "landscape on a portrait display hits the width cap",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 6000,
+        "height": 4000
+      },
+      "canvas": {
+        "width": 1440,
+        "height": 2560
+      },
+      "topInset": 0,
+      "bottomInset": 0,
+      "margin": "medium"
+    },
+    "expected": {
+      "x": 144,
+      "y": 833,
+      "width": 1152,
+      "height": 768
+    }
+  },
+  {
+    "name": "fractional insets",
+    "input": {
+      "fn": "matRect",
+      "image": {
+        "width": 2400,
+        "height": 3000
+      },
+      "canvas": {
+        "width": 2560,
+        "height": 1600
+      },
+      "topInset": 37.5,
+      "bottomInset": 0,
+      "margin": "small"
+    },
+    "expected": {
+      "x": 755,
+      "y": 154,
+      "width": 1050,
+      "height": 1313
+    }
+  }
+]

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First run, before anything has been hung: an empty frame on its wire (as in design/HistoryEmpty). -->
+<UserControl
+    x:Class="Salon.App.Views.Card.EmptyCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Grid Height="{StaticResource SalonCardPlateHeight}" Background="{ThemeResource SalonMatBrush}">
+            <Canvas
+                Width="148"
+                Height="120"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Opacity="0.7">
+                <Path Data="M74,4 L34,30 M74,4 L114,30" Stroke="{ThemeResource SalonInk3Brush}" StrokeThickness="1" />
+                <Ellipse Canvas.Left="71.8" Canvas.Top="1.8" Width="4.4" Height="4.4" Fill="{ThemeResource SalonInk3Brush}" />
+                <Border
+                    Canvas.Left="14"
+                    Canvas.Top="30"
+                    Width="120"
+                    Height="90"
+                    Padding="9"
+                    BorderBrush="{ThemeResource SalonInk3Brush}"
+                    BorderThickness="1">
+                    <Border BorderBrush="{ThemeResource SalonRuleBrush}" BorderThickness="1" />
+                </Border>
+            </Canvas>
+        </Grid>
+        <StackPanel Padding="{StaticResource SalonCardPadding}" Spacing="10">
+            <TextBlock x:Name="CaptionText" Style="{StaticResource SalonLabelTextStyle}" />
+            <TextBlock
+                Style="{StaticResource SalonErrorTitleTextStyle}"
+                Text="Nothing hung yet"
+                AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock
+                Style="{StaticResource SalonDescriptionTextStyle}"
+                Text="Salon hangs a work from the world’s open collections on your desktop every day. Press Next to hang the first one now." />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

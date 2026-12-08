@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/SettingsStorage: the image cache, history, and Export Saved. -->
+<UserControl
+    x:Class="Salon.App.Views.Settings.StoragePane"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Salon.App.Views.Components">
+    <StackPanel Padding="{StaticResource SalonFormPadding}" Spacing="{StaticResource SalonSpaceGroup}">
+        <TextBlock Margin="4,0,4,0" Style="{StaticResource SalonLabelTextStyle}" Text="IMAGE CACHE" />
+        <Border Style="{StaticResource SalonGroupStyle}">
+            <StackPanel>
+                <components:SettingRow x:Name="CacheRow" Help="Full-size images of the works you’ve seen, so they open instantly.">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SalonSpaceGroup}">
+                        <Button x:Name="ShowCacheButton" Content="Show in File Explorer" />
+                        <Button x:Name="ClearCacheButton" Content="Clear Cache…" />
+                    </StackPanel>
+                </components:SettingRow>
+                <components:SettingRow
+                    Title="Keep up to"
+                    BorderThickness="0,1,0,0"
+                    Help="When it’s full, the images you saw longest ago are deleted first. Saved works and the current wallpaper are never deleted. Deleted works stay in your history and download again if you hang them.">
+                    <ComboBox x:Name="LimitBox" MinWidth="110" AutomationProperties.Name="Keep up to" />
+                </components:SettingRow>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Style="{StaticResource SalonGroupHeaderTextStyle}" Text="HISTORY" />
+        <Border Style="{StaticResource SalonGroupStyle}">
+            <components:SettingRow x:Name="HistoryRow" Help="Clearing history keeps your saved works and the cache.">
+                <Button x:Name="ClearHistoryButton" Content="Clear History…" Foreground="{ThemeResource SalonHealthBadBrush}" />
+            </components:SettingRow>
+        </Border>
+
+        <TextBlock Style="{StaticResource SalonGroupHeaderTextStyle}" Text="EXPORT" />
+        <Border Style="{StaticResource SalonGroupStyle}">
+            <StackPanel>
+                <components:SettingRow Title="Export saved works" Help="Title, artist, date, museum, object link and the day it was hung.">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SalonSpaceGroup}">
+                        <ComboBox x:Name="FormatBox" MinWidth="90" SelectedIndex="0" AutomationProperties.Name="Export format">
+                            <x:String>JSON</x:String>
+                            <x:String>CSV</x:String>
+                        </ComboBox>
+                        <Button x:Name="ExportButton" Content="Export…" />
+                    </StackPanel>
+                </components:SettingRow>
+                <TextBlock
+                    x:Name="ExportErrorText"
+                    Margin="14,0,14,10"
+                    Foreground="{ThemeResource SalonHealthBadBrush}"
+                    Style="{StaticResource SalonHelpTextStyle}"
+                    Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/SettingsSources: a switch per collection with a link to its website. At least one stays on. -->
+<UserControl
+    x:Class="Salon.App.Views.Settings.SourcesPane"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Padding="{StaticResource SalonFormPadding}" Spacing="{StaticResource SalonSpaceGroup}">
+        <Grid Margin="4,0,4,4" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                MaxWidth="400"
+                HorizontalAlignment="Left"
+                FontSize="14"
+                LineHeight="20"
+                Style="{StaticResource SalonDescriptionTextStyle}"
+                Text="Each new work comes from one of the collections you turn on, chosen at random." />
+            <TextBlock
+                x:Name="EnabledCount"
+                Grid.Column="1"
+                VerticalAlignment="Bottom"
+                Style="{StaticResource SalonLabelTextStyle}" />
+        </Grid>
+        <Border Style="{StaticResource SalonGroupStyle}">
+            <StackPanel x:Name="SourceList" AutomationProperties.Name="Museum sources" />
+        </Border>
+    </StackPanel>
+</UserControl>

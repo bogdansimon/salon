@@ -1,0 +1,352 @@
+[
+  {
+    "name": "no events is unknown",
+    "input": {
+      "events": []
+    },
+    "expected": {
+      "status": "unknown",
+      "consecutiveFailures": 0,
+      "lastLatency": null,
+      "hasError": false
+    }
+  },
+  {
+    "name": "one fast success is healthy",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.4
+        }
+      ]
+    },
+    "expected": {
+      "status": "healthy",
+      "consecutiveFailures": 0,
+      "lastLatency": 0.4,
+      "hasError": false
+    }
+  },
+  {
+    "name": "slow success is degraded",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.4
+        },
+        {
+          "event": "success",
+          "latency": 9
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 0,
+      "lastLatency": 9,
+      "hasError": false
+    }
+  },
+  {
+    "name": "exactly 8 s is not slow",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 8
+        }
+      ]
+    },
+    "expected": {
+      "status": "healthy",
+      "consecutiveFailures": 0,
+      "lastLatency": 8,
+      "hasError": false
+    }
+  },
+  {
+    "name": "just over 8 s is slow",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 8.001
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 0,
+      "lastLatency": 8.001,
+      "hasError": false
+    }
+  },
+  {
+    "name": "one failure after success is degraded",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.4
+        },
+        {
+          "event": "success",
+          "latency": 9
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "lastLatency": 9,
+      "hasError": true
+    }
+  },
+  {
+    "name": "three failures in a row are failing",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.4
+        },
+        {
+          "event": "success",
+          "latency": 9
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "failing",
+      "consecutiveFailures": 3,
+      "lastLatency": 9,
+      "hasError": true
+    }
+  },
+  {
+    "name": "success after failing resets everything",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.4
+        },
+        {
+          "event": "success",
+          "latency": 9
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "success",
+          "latency": 0.3
+        }
+      ]
+    },
+    "expected": {
+      "status": "healthy",
+      "consecutiveFailures": 0,
+      "lastLatency": 0.3,
+      "hasError": false
+    }
+  },
+  {
+    "name": "failure without latency keeps the previous latency",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 1.5
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "lastLatency": 1.5,
+      "hasError": true
+    }
+  },
+  {
+    "name": "failure with latency replaces it",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 1.5
+        },
+        {
+          "event": "failure",
+          "latency": 20
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "lastLatency": 20,
+      "hasError": true
+    }
+  },
+  {
+    "name": "failure only, never succeeded, is degraded",
+    "input": {
+      "events": [
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "lastLatency": null,
+      "hasError": true
+    }
+  },
+  {
+    "name": "two failures without any success are degraded",
+    "input": {
+      "events": [
+        {
+          "event": "failure",
+          "latency": 2
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 2,
+      "lastLatency": 2,
+      "hasError": true
+    }
+  },
+  {
+    "name": "failing beats slow",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 12
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "failing",
+      "consecutiveFailures": 4,
+      "lastLatency": 12,
+      "hasError": true
+    }
+  },
+  {
+    "name": "a slow failure after a fast success, then a fast success",
+    "input": {
+      "events": [
+        {
+          "event": "success",
+          "latency": 0.5
+        },
+        {
+          "event": "failure",
+          "latency": 30
+        },
+        {
+          "event": "success",
+          "latency": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "status": "healthy",
+      "consecutiveFailures": 0,
+      "lastLatency": 0.5,
+      "hasError": false
+    }
+  },
+  {
+    "name": "failures alternate with successes",
+    "input": {
+      "events": [
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "success",
+          "latency": 1
+        },
+        {
+          "event": "failure",
+          "latency": null
+        },
+        {
+          "event": "success",
+          "latency": 2
+        },
+        {
+          "event": "failure",
+          "latency": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "lastLatency": 2,
+      "hasError": true
+    }
+  }
+]

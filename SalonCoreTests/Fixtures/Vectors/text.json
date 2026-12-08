@@ -1,0 +1,699 @@
+[
+  {
+    "name": "plain: paragraphs and an entity",
+    "input": {
+      "fn": "plain",
+      "value": "<p>One &amp; two</p><p>Three</p>"
+    },
+    "expected": "One & two\n\nThree"
+  },
+  {
+    "name": "plain: empty paragraph is nil",
+    "input": {
+      "fn": "plain",
+      "value": "<p> </p>"
+    },
+    "expected": null
+  },
+  {
+    "name": "plain: nil stays nil",
+    "input": {
+      "fn": "plain",
+      "value": null
+    },
+    "expected": null
+  },
+  {
+    "name": "plain: empty string is nil",
+    "input": {
+      "fn": "plain",
+      "value": ""
+    },
+    "expected": null
+  },
+  {
+    "name": "plain: paragraph break with whitespace and attributes",
+    "input": {
+      "fn": "plain",
+      "value": "<p>First</p>\n  <p class=\"x\">Second</p>"
+    },
+    "expected": "First\n\nSecond"
+  },
+  {
+    "name": "plain: br forms",
+    "input": {
+      "fn": "plain",
+      "value": "a<br>b<br/>c<br />d"
+    },
+    "expected": "a\nb\nc\nd"
+  },
+  {
+    "name": "plain: upper-case BR is just stripped",
+    "input": {
+      "fn": "plain",
+      "value": "a<BR>b"
+    },
+    "expected": "ab"
+  },
+  {
+    "name": "plain: entities",
+    "input": {
+      "fn": "plain",
+      "value": "&quot;Hi&quot; &#39;x&apos; a&nbsp;b &lt;i&gt;"
+    },
+    "expected": "\"Hi\" ’x’ a b <i>"
+  },
+  {
+    "name": "plain: spaces and tabs collapse, newlines stay",
+    "input": {
+      "fn": "plain",
+      "value": "  a \t\t b \n c  "
+    },
+    "expected": "a b \n c"
+  },
+  {
+    "name": "plain: tags with attributes are stripped",
+    "input": {
+      "fn": "plain",
+      "value": "<a href=\"https://example.org\">Link</a> and <em>more</em>"
+    },
+    "expected": "Link and more"
+  },
+  {
+    "name": "plain: unicode text survives",
+    "input": {
+      "fn": "plain",
+      "value": "Vincent van Gogh — “Sunflowers”, 1888–1889"
+    },
+    "expected": "Vincent van Gogh — “Sunflowers”, 1888–1889"
+  },
+  {
+    "name": "plain: nbsp only is nil",
+    "input": {
+      "fn": "plain",
+      "value": "&nbsp;&nbsp;"
+    },
+    "expected": null
+  },
+  {
+    "name": "splitArtist: parentheses",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Vincent van Gogh (Dutch, 1853–1890)"
+    },
+    "expected": {
+      "name": "Vincent van Gogh",
+      "details": "Dutch, 1853–1890"
+    }
+  },
+  {
+    "name": "splitArtist: newline form",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Georges Seurat\nFrench, 1859–1891"
+    },
+    "expected": {
+      "name": "Georges Seurat",
+      "details": "French, 1859–1891"
+    }
+  },
+  {
+    "name": "splitArtist: name only",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Anonymous"
+    },
+    "expected": {
+      "name": "Anonymous",
+      "details": null
+    }
+  },
+  {
+    "name": "splitArtist: nil",
+    "input": {
+      "fn": "splitArtist",
+      "value": null
+    },
+    "expected": {
+      "name": null,
+      "details": null
+    }
+  },
+  {
+    "name": "splitArtist: blank",
+    "input": {
+      "fn": "splitArtist",
+      "value": "   "
+    },
+    "expected": {
+      "name": null,
+      "details": null
+    }
+  },
+  {
+    "name": "splitArtist: parentheses not at the end",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Rembrandt (Dutch) workshop"
+    },
+    "expected": {
+      "name": "Rembrandt (Dutch) workshop",
+      "details": null
+    }
+  },
+  {
+    "name": "splitArtist: two parenthesised groups split at the first",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Name (a) (b)"
+    },
+    "expected": {
+      "name": "Name",
+      "details": "a) (b"
+    }
+  },
+  {
+    "name": "splitArtist: only details",
+    "input": {
+      "fn": "splitArtist",
+      "value": "(Dutch, 1853–1890)"
+    },
+    "expected": {
+      "name": null,
+      "details": "Dutch, 1853–1890"
+    }
+  },
+  {
+    "name": "splitArtist: empty parentheses",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Name ()"
+    },
+    "expected": {
+      "name": "Name",
+      "details": null
+    }
+  },
+  {
+    "name": "splitArtist: newline wins over parentheses",
+    "input": {
+      "fn": "splitArtist",
+      "value": "Name (x)\nDutch, 1600"
+    },
+    "expected": {
+      "name": "Name (x)",
+      "details": "Dutch, 1600"
+    }
+  },
+  {
+    "name": "splitArtist: trims around the parts",
+    "input": {
+      "fn": "splitArtist",
+      "value": "  Claude Monet   (French, 1840–1926)  "
+    },
+    "expected": {
+      "name": "Claude Monet",
+      "details": "French, 1840–1926"
+    }
+  },
+  {
+    "name": "years: lifespan",
+    "input": {
+      "fn": "years",
+      "value": "Dutch, Zundert 1853–1890 Auvers-sur-Oise"
+    },
+    "expected": [
+      1853,
+      1890
+    ]
+  },
+  {
+    "name": "years: short second number is skipped",
+    "input": {
+      "fn": "years",
+      "value": "Dutch, 1606/07–1669"
+    },
+    "expected": [
+      1606,
+      1669
+    ]
+  },
+  {
+    "name": "years: five digits are not a year",
+    "input": {
+      "fn": "years",
+      "value": "12345 and 678"
+    },
+    "expected": [
+      678
+    ]
+  },
+  {
+    "name": "years: three to four digits only",
+    "input": {
+      "fn": "years",
+      "value": "1 22 333 4444 55555"
+    },
+    "expected": [
+      333,
+      4444
+    ]
+  },
+  {
+    "name": "years: nil",
+    "input": {
+      "fn": "years",
+      "value": null
+    },
+    "expected": []
+  },
+  {
+    "name": "years: no digits",
+    "input": {
+      "fn": "years",
+      "value": "French"
+    },
+    "expected": []
+  },
+  {
+    "name": "artistDetails: birth and death places",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, Zundert 1853–1890 Auvers-sur-Oise"
+    },
+    "expected": {
+      "lifespan": "1853–1890",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: born",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Danish, born 1843"
+    },
+    "expected": {
+      "lifespan": "born 1843",
+      "nationality": "Danish"
+    }
+  },
+  {
+    "name": "artistDetails: active",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Flemish, active 1620–1650"
+    },
+    "expected": {
+      "lifespan": "active 1620–1650",
+      "nationality": "Flemish"
+    }
+  },
+  {
+    "name": "artistDetails: ca.",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, ca. 1600–1650"
+    },
+    "expected": {
+      "lifespan": "c. 1600–1650",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: nationality only",
+    "input": {
+      "fn": "artistDetails",
+      "value": "French"
+    },
+    "expected": {
+      "lifespan": null,
+      "nationality": "French"
+    }
+  },
+  {
+    "name": "artistDetails: nil",
+    "input": {
+      "fn": "artistDetails",
+      "value": null
+    },
+    "expected": {
+      "lifespan": null,
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: blank",
+    "input": {
+      "fn": "artistDetails",
+      "value": "  "
+    },
+    "expected": {
+      "lifespan": null,
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: short year after a slash",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, 1606/07–1669"
+    },
+    "expected": {
+      "lifespan": "1606–1669",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: born elsewhere with two years",
+    "input": {
+      "fn": "artistDetails",
+      "value": "American, born Germany, 1830–1902"
+    },
+    "expected": {
+      "lifespan": "1830–1902",
+      "nationality": "American"
+    }
+  },
+  {
+    "name": "artistDetails: years only",
+    "input": {
+      "fn": "artistDetails",
+      "value": "1606–1669"
+    },
+    "expected": {
+      "lifespan": "1606–1669",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: died",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Italian, died 1520"
+    },
+    "expected": {
+      "lifespan": "died 1520",
+      "nationality": "Italian"
+    }
+  },
+  {
+    "name": "artistDetails: died with two years is a range",
+    "input": {
+      "fn": "artistDetails",
+      "value": "French, 1800–died 1850"
+    },
+    "expected": {
+      "lifespan": "1800–1850",
+      "nationality": "French"
+    }
+  },
+  {
+    "name": "artistDetails: fl.",
+    "input": {
+      "fn": "artistDetails",
+      "value": "English, fl. 1590–1610"
+    },
+    "expected": {
+      "lifespan": "active 1590–1610",
+      "nationality": "English"
+    }
+  },
+  {
+    "name": "artistDetails: working",
+    "input": {
+      "fn": "artistDetails",
+      "value": "German, working 1500"
+    },
+    "expected": {
+      "lifespan": "active 1500",
+      "nationality": "German"
+    }
+  },
+  {
+    "name": "artistDetails: documented",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Italian, documented 1450–1470"
+    },
+    "expected": {
+      "lifespan": "active 1450–1470",
+      "nationality": "Italian"
+    }
+  },
+  {
+    "name": "artistDetails: born alone",
+    "input": {
+      "fn": "artistDetails",
+      "value": "born 1900"
+    },
+    "expected": {
+      "lifespan": "born 1900",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: c. without a space",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Spanish, c.1600"
+    },
+    "expected": {
+      "lifespan": "c. 1600",
+      "nationality": "Spanish"
+    }
+  },
+  {
+    "name": "artistDetails: circa",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Italian, circa 1500–1550"
+    },
+    "expected": {
+      "lifespan": "c. 1500–1550",
+      "nationality": "Italian"
+    }
+  },
+  {
+    "name": "artistDetails: about",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, about 1620"
+    },
+    "expected": {
+      "lifespan": "c. 1620",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: ca without a dot",
+    "input": {
+      "fn": "artistDetails",
+      "value": "French, ca 1700"
+    },
+    "expected": {
+      "lifespan": "c. 1700",
+      "nationality": "French"
+    }
+  },
+  {
+    "name": "artistDetails: c. as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "c. 1600–1650"
+    },
+    "expected": {
+      "lifespan": "c. 1600–1650",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: about as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "About 1620"
+    },
+    "expected": {
+      "lifespan": "c. 1620",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: active as the first word",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Active 1620–1650"
+    },
+    "expected": {
+      "lifespan": "active 1620–1650",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: born as the first word with place",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Born Paris, 1843"
+    },
+    "expected": {
+      "lifespan": "born 1843",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: ca prefix also hides Canadian",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Canadian, 1850–1920"
+    },
+    "expected": {
+      "lifespan": "1850–1920",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: circa inside a word does not count",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, Tobacca 1600"
+    },
+    "expected": {
+      "lifespan": "1600",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: more than two years uses the first two",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, 1600–1650, 1700"
+    },
+    "expected": {
+      "lifespan": "1600–1650",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: single year",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, 1650"
+    },
+    "expected": {
+      "lifespan": "1650",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: leading comma is skipped by split",
+    "input": {
+      "fn": "artistDetails",
+      "value": ", Dutch 1650"
+    },
+    "expected": {
+      "lifespan": "1650",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: short numbers stop the nationality but are not years",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch 17th century, 1650"
+    },
+    "expected": {
+      "lifespan": "1650",
+      "nationality": "Dutch"
+    }
+  },
+  {
+    "name": "artistDetails: only short numbers keep the whole text as nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Dutch, 17th century"
+    },
+    "expected": {
+      "lifespan": null,
+      "nationality": "Dutch, 17th century"
+    }
+  },
+  {
+    "name": "csvField: nil is empty",
+    "input": {
+      "fn": "csvField",
+      "value": null
+    },
+    "expected": ""
+  },
+  {
+    "name": "csvField: plain",
+    "input": {
+      "fn": "csvField",
+      "value": "The Met"
+    },
+    "expected": "The Met"
+  },
+  {
+    "name": "csvField: comma",
+    "input": {
+      "fn": "csvField",
+      "value": "Cows, Evening"
+    },
+    "expected": "\"Cows, Evening\""
+  },
+  {
+    "name": "csvField: quotes",
+    "input": {
+      "fn": "csvField",
+      "value": "Say \"hi\""
+    },
+    "expected": "\"Say \"\"hi\"\"\""
+  },
+  {
+    "name": "csvField: comma and quotes",
+    "input": {
+      "fn": "csvField",
+      "value": "Cows, \"Evening\""
+    },
+    "expected": "\"Cows, \"\"Evening\"\"\""
+  },
+  {
+    "name": "csvField: newline",
+    "input": {
+      "fn": "csvField",
+      "value": "a\nb"
+    },
+    "expected": "\"a\nb\""
+  },
+  {
+    "name": "csvField: carriage return",
+    "input": {
+      "fn": "csvField",
+      "value": "a\rb"
+    },
+    "expected": "\"a\rb\""
+  },
+  {
+    "name": "csvField: leading spaces are not quoted",
+    "input": {
+      "fn": "csvField",
+      "value": "  x"
+    },
+    "expected": "  x"
+  },
+  {
+    "name": "csvField: empty string",
+    "input": {
+      "fn": "csvField",
+      "value": ""
+    },
+    "expected": ""
+  },
+  {
+    "name": "csvField: unicode",
+    "input": {
+      "fn": "csvField",
+      "value": "Café – “x”"
+    },
+    "expected": "Café – “x”"
+  }
+]

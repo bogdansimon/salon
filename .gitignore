@@ -33,3 +33,14 @@ cache/
 .env.*
 *.p12
 *.mobileprovision
+
+# Windows port (.NET / WinUI / MSIX)
+bin/
+obj/
+.vs/
+*.user
+AppPackages/
+BundleArtifacts/
+*.pfx
+*.cer
+artifacts/

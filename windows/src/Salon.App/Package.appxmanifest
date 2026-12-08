@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap5 com desktop rescap">
+
+  <!-- Test identity. The Store submission swaps Name, Publisher and PublisherDisplayName. -->
+  <Identity Name="Salon" Publisher="CN=Salon Test" Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>Salon</DisplayName>
+    <PublisherDisplayName>Bogdan Simon</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="Salon"
+        Description="A museum painting on your desktop, every day."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Launch at login. Off until the app asks once on first launch (StartupTask.RequestEnableAsync). -->
+        <uap5:Extension Category="windows.startupTask">
+          <uap5:StartupTask TaskId="SalonStartup" Enabled="false" DisplayName="Salon" />
+        </uap5:Extension>
+        <!-- App notifications (Windows App SDK AppNotificationManager): the CLSID Windows activates when a
+             notification is clicked, and the COM server that receives it. The GUID is Salon's own. -->
+        <desktop:Extension Category="windows.toastNotificationActivation">
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="0909914E-E3E5-4CBB-BE58-8ACCC4831ED6" />
+        </desktop:Extension>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="Salon.exe" Arguments="----AppNotificationActivated:" DisplayName="Salon">
+              <com:Class Id="0909914E-E3E5-4CBB-BE58-8ACCC4831ED6" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <Capability Name="internetClient" />
+  </Capabilities>
+</Package>

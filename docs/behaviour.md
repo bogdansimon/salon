@@ -133,7 +133,7 @@ CoreGraphics' `blur` corresponds to a Gaussian σ of about `blur / 2`.
 
 Computed once per work and stored in its history entry.
 
-- **Edge colour:** downsample the image to a long side of 64 px, then average in OKLab every pixel inside the outer band of `max(1, round(min(w, h) × 0.04))` px.
+- **Edge colour:** downsample the image to a long side of at most 64 px (never upscaling; each side is `max(1, trunc(side × scale))`), then average in OKLab every pixel inside the outer band of `max(1, round(min(w, h) × 0.04))` px.
 - **Auto mat:** keep the edge colour's hue and set `C = min(C × 0.35, 0.035)`.
   - If `L < 0.45`, use the deep range 0.24–0.30; otherwise the light range 0.88–0.92.
   - Within the range, take the end farthest from the edge colour: the upper bound if `L` is below the range's midpoint, else the lower bound.
@@ -197,7 +197,7 @@ Source: `SalonCore/Storage/*.swift`
   - Eviction is LRU by modified time, down to `cacheLimitMB` (default 1024). It never evicts Saved works or the work on screen.
   - Eviction runs after each change and when the limit is lowered.
 - **Export Saved** works as JSON or CSV.
-  - The columns are `title, artist, date, museum, object_url, hung_on, kept_on`, with ISO dates (`YYYY-MM-DD`).
+  - CSV columns are `title, artist, date, museum, object_url, hung_on, kept_on`. JSON rows use the keys `title, artist, date, museum, objectURL, hungOn, keptOn`, omitting absent values. Dates are ISO (`YYYY-MM-DD`, in UTC).
   - CSV follows RFC 4180: quote a field that contains a comma, quote, CR or LF, and double any inner quotes. Lines end with `\n`, including a trailing one.
 - **Save Image As:** suggest the name `"<artist> – <title>.<ext>"`, with `/` and `:` replaced by `-`.
 
@@ -225,7 +225,7 @@ All files live in the data folder: `~/Library/Application Support/Salon/` on mac
 - `nextShortcut` is `{"key":"N","keyCode":…,"modifiers":<int bitmask>}` or `null`. The bits are command 1, option 2, control 4, shift 8.
 - `objectTypes` is a sorted array.
 
-**Settings decoding is forgiving:** any missing or unreadable key falls back to its default.
+**Settings decoding is forgiving:** any missing or unreadable key falls back to its default, with one exception: a `nextShortcut` that is present but unreadable (or `null`) means no shortcut; only an absent key gives the default.
 
 - A legacy `alwaysUseMat: true` maps to `workFit = whole`.
 - An empty `objectTypes` resets to `[painting]`.
@@ -260,7 +260,7 @@ Source: `SalonCore/Support/Text.swift`, `SalonCore/Models/ArtistDetails.swift`
 - **`plain(html)`:**
   - `</p><p…>` becomes a blank line, and `<br>` becomes a newline.
   - All other tags are stripped.
-  - These entities are decoded: `&amp; &quot; &#39;→’ &apos;→’ &nbsp; &lt; &gt;`.
+  - These entities are decoded: `&amp; &quot; &#39;→’ &apos;→’ &nbsp; &lt; &gt;`. Each is replaced once, in no defined order, so double-encoded text such as `&amp;lt;` may come out either way.
   - Runs of spaces and tabs collapse to one space, and the result is trimmed. An empty result becomes nil.
 - **`splitArtist`:** `"Name\nDetails"` splits at the newline, and `"Name (Details)"` splits at the parentheses. Otherwise the whole string is the name.
 - **`years`:** every run of 3–4 digits.

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "-1 failures",
+    "input": {
+      "failures": -1
+    },
+    "expected": 0
+  },
+  {
+    "name": "0 failures",
+    "input": {
+      "failures": 0
+    },
+    "expected": 0
+  },
+  {
+    "name": "1 failures",
+    "input": {
+      "failures": 1
+    },
+    "expected": 900.0
+  },
+  {
+    "name": "2 failures",
+    "input": {
+      "failures": 2
+    },
+    "expected": 1800.0
+  },
+  {
+    "name": "3 failures",
+    "input": {
+      "failures": 3
+    },
+    "expected": 3600.0
+  },
+  {
+    "name": "4 failures",
+    "input": {
+      "failures": 4
+    },
+    "expected": 7200.0
+  },
+  {
+    "name": "5 failures",
+    "input": {
+      "failures": 5
+    },
+    "expected": 14400.0
+  },
+  {
+    "name": "6 failures",
+    "input": {
+      "failures": 6
+    },
+    "expected": 14400
+  },
+  {
+    "name": "7 failures",
+    "input": {
+      "failures": 7
+    },
+    "expected": 14400
+  },
+  {
+    "name": "8 failures",
+    "input": {
+      "failures": 8
+    },
+    "expected": 14400
+  },
+  {
+    "name": "64 failures",
+    "input": {
+      "failures": 64
+    },
+    "expected": 14400
+  }
+]
