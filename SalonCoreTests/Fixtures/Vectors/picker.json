@@ -1,0 +1,1667 @@
+[
+  {
+    "name": "every museum enabled, paintings",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "aic",
+        "cma",
+        "met",
+        "rijks",
+        "smk",
+        "wikidata"
+      ]
+    }
+  },
+  {
+    "name": "prints leave out painting-only sources",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "print"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "aic",
+        "cma",
+        "met",
+        "smk"
+      ]
+    }
+  },
+  {
+    "name": "drawings and prints",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "drawing",
+          "print"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "aic",
+        "cma",
+        "met",
+        "smk"
+      ]
+    }
+  },
+  {
+    "name": "disabled sources are left out",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met",
+          "rijks"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "met",
+        "rijks"
+      ]
+    }
+  },
+  {
+    "name": "nothing enabled",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": []
+      }
+    },
+    "expected": {
+      "eligible": []
+    }
+  },
+  {
+    "name": "enabled id unknown to the registry",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "louvre",
+          "met"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "met"
+      ]
+    }
+  },
+  {
+    "name": "avoided sources are left out",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ],
+        "avoidedSources": [
+          "met",
+          "aic"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "cma",
+        "rijks",
+        "smk",
+        "wikidata"
+      ]
+    }
+  },
+  {
+    "name": "avoiding the only source",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met"
+        ],
+        "avoidedSources": [
+          "met"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": []
+    }
+  },
+  {
+    "name": "disjoint types leave nothing",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "drawing"
+        ],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": []
+    }
+  },
+  {
+    "name": "disjoint types leave out one source",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "no object types leave nothing",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": []
+    }
+  },
+  {
+    "name": "failing sources are skipped",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "failingSources": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "all failing falls back to every usable source",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "failingSources": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "failing fallback ignores unusable sources",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ],
+        "failingSources": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "failing and avoided leaves the failing one",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "failingSources": [
+          "a"
+        ],
+        "avoidedSources": [
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "failing source outside the usable set changes nothing",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ],
+        "failingSources": [
+          "c"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "keyed source without a key is skipped",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ]
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free"
+      ]
+    }
+  },
+  {
+    "name": "keyed source with an empty key is skipped",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ],
+        "apiKeys": {
+          "keyed": ""
+        }
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free"
+      ]
+    }
+  },
+  {
+    "name": "keyed source with a key is used",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ],
+        "apiKeys": {
+          "keyed": "abc123"
+        }
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free",
+        "keyed"
+      ]
+    }
+  },
+  {
+    "name": "a key for another source does not count",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ],
+        "apiKeys": {
+          "free": "abc123"
+        }
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free"
+      ]
+    }
+  },
+  {
+    "name": "a key on a source that needs none is harmless",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free"
+        ],
+        "apiKeys": {
+          "free": ""
+        }
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free"
+      ]
+    }
+  },
+  {
+    "name": "preferred eligible source goes first",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ],
+        "preferredSource": "wikidata"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "aic",
+        "cma",
+        "met",
+        "rijks",
+        "smk",
+        "wikidata"
+      ],
+      "first": "wikidata"
+    }
+  },
+  {
+    "name": "preferred source goes first among two",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "preferredSource": "b"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "first": "b"
+    }
+  },
+  {
+    "name": "preferred failing source is not preferred while others are healthy",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "failingSources": [
+          "b"
+        ],
+        "preferredSource": "b"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a"
+      ],
+      "first": null
+    }
+  },
+  {
+    "name": "preferred failing source goes first when all are failing",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "failingSources": [
+          "a",
+          "b"
+        ],
+        "preferredSource": "b"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "first": "b"
+    }
+  },
+  {
+    "name": "preferred avoided source is not preferred",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b"
+        ],
+        "avoidedSources": [
+          "a"
+        ],
+        "preferredSource": "a"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "b"
+      ],
+      "first": null
+    }
+  },
+  {
+    "name": "preferred disabled source is not preferred",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "b"
+        ],
+        "preferredSource": "a"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "b"
+      ],
+      "first": null
+    }
+  },
+  {
+    "name": "preferred source with unsupported types is not preferred",
+    "input": {
+      "sources": [
+        {
+          "id": "a",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "b",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "c",
+          "supportedTypes": [
+            "print"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "a",
+          "b",
+          "c"
+        ],
+        "preferredSource": "c"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "first": null
+    }
+  },
+  {
+    "name": "preferred keyed source without a key is not preferred",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ],
+        "preferredSource": "keyed"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free"
+      ],
+      "first": null
+    }
+  },
+  {
+    "name": "preferred keyed source with a key goes first",
+    "input": {
+      "sources": [
+        {
+          "id": "free",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "keyed",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": true
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "free",
+          "keyed"
+        ],
+        "apiKeys": {
+          "keyed": "abc123"
+        },
+        "preferredSource": "keyed"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "free",
+        "keyed"
+      ],
+      "first": "keyed"
+    }
+  },
+  {
+    "name": "preferred unknown source is not preferred",
+    "input": {
+      "sources": [
+        {
+          "id": "met",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "aic",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "cma",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "rijks",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "smk",
+          "supportedTypes": [
+            "painting",
+            "print",
+            "drawing"
+          ],
+          "requiresApiKey": false
+        },
+        {
+          "id": "wikidata",
+          "supportedTypes": [
+            "painting"
+          ],
+          "requiresApiKey": false
+        }
+      ],
+      "request": {
+        "objectTypes": [
+          "painting"
+        ],
+        "enabledSources": [
+          "met",
+          "aic",
+          "cma",
+          "rijks",
+          "smk",
+          "wikidata"
+        ],
+        "preferredSource": "louvre"
+      }
+    },
+    "expected": {
+      "eligible": [
+        "aic",
+        "cma",
+        "met",
+        "rijks",
+        "smk",
+        "wikidata"
+      ],
+      "first": null
+    }
+  }
+]

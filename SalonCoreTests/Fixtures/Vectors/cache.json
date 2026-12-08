@@ -1,0 +1,314 @@
+[
+  {
+    "name": "fileExtension jpeg JFIF header",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "FFD8FFE000104A464946"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension jpeg exactly three bytes",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "FFD8FF"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension jpeg truncated to two bytes",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "FFD8"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension png signature",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "89504E470D0A1A0A0000000D49484452"
+    },
+    "expected": "png"
+  },
+  {
+    "name": "fileExtension png first four bytes only",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "89504E47"
+    },
+    "expected": "png"
+  },
+  {
+    "name": "fileExtension png truncated to three bytes",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "89504E"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension tiff little endian",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "49492A0008000000"
+    },
+    "expected": "tif"
+  },
+  {
+    "name": "fileExtension tiff big endian",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "4D4D002A00000008"
+    },
+    "expected": "tif"
+  },
+  {
+    "name": "fileExtension tiff little endian truncated",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "49492A"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension tiff mixed byte order marker",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "4D4D2A00"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension bigtiff is not tiff",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "49492B0008000000"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension webp",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "524946462400000057454250565038"
+    },
+    "expected": "webp"
+  },
+  {
+    "name": "fileExtension webp exactly twelve bytes",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "524946462400000057454250"
+    },
+    "expected": "webp"
+  },
+  {
+    "name": "fileExtension riff without webp (wave)",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "524946462400000057415645666D7420"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension riff with webp truncated",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "5249464624000000574542"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension riff alone",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "52494646"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension gif89a",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "474946383961"
+    },
+    "expected": "gif"
+  },
+  {
+    "name": "fileExtension gif87a",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "474946383761"
+    },
+    "expected": "gif"
+  },
+  {
+    "name": "fileExtension gif truncated",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "474946"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension empty",
+    "input": {
+      "fn": "fileExtension",
+      "hex": ""
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension single byte",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "FF"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension html error page",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "3C21444F43545950452068746D6C3E"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension zeros",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "000000000000000000000000"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "fileExtension riff with webp at the wrong offset",
+    "input": {
+      "fn": "fileExtension",
+      "hex": "52494646000000000000000057454250"
+    },
+    "expected": "jpg"
+  },
+  {
+    "name": "baseName met id",
+    "input": {
+      "fn": "baseName",
+      "id": "met:436535"
+    },
+    "expected": "met_436535"
+  },
+  {
+    "name": "baseName aic id",
+    "input": {
+      "fn": "baseName",
+      "id": "aic:28560"
+    },
+    "expected": "aic_28560"
+  },
+  {
+    "name": "baseName smk object number",
+    "input": {
+      "fn": "baseName",
+      "id": "smk:KMS3109"
+    },
+    "expected": "smk_KMS3109"
+  },
+  {
+    "name": "baseName wikidata q-id",
+    "input": {
+      "fn": "baseName",
+      "id": "wikidata:Q12418"
+    },
+    "expected": "wikidata_Q12418"
+  },
+  {
+    "name": "baseName rijks id",
+    "input": {
+      "fn": "baseName",
+      "id": "rijks:200105887"
+    },
+    "expected": "rijks_200105887"
+  },
+  {
+    "name": "baseName keeps dots dashes underscores",
+    "input": {
+      "fn": "baseName",
+      "id": "x:a.b-c_d"
+    },
+    "expected": "x_a.b-c_d"
+  },
+  {
+    "name": "baseName slash",
+    "input": {
+      "fn": "baseName",
+      "id": "smk:KKS1977/1"
+    },
+    "expected": "smk_KKS1977_1"
+  },
+  {
+    "name": "baseName spaces",
+    "input": {
+      "fn": "baseName",
+      "id": "x:The Night Watch"
+    },
+    "expected": "x_The_Night_Watch"
+  },
+  {
+    "name": "baseName backslash and colon",
+    "input": {
+      "fn": "baseName",
+      "id": "a\\b:c"
+    },
+    "expected": "a_b_c"
+  },
+  {
+    "name": "baseName precomposed accent",
+    "input": {
+      "fn": "baseName",
+      "id": "smk:Krøyer café"
+    },
+    "expected": "smk_Kr_yer_caf_"
+  },
+  {
+    "name": "baseName decomposed accent",
+    "input": {
+      "fn": "baseName",
+      "id": "x:café"
+    },
+    "expected": "x_cafe_"
+  },
+  {
+    "name": "baseName cjk",
+    "input": {
+      "fn": "baseName",
+      "id": "x:日本"
+    },
+    "expected": "x___"
+  },
+  {
+    "name": "baseName emoji outside the BMP",
+    "input": {
+      "fn": "baseName",
+      "id": "x:🎨"
+    },
+    "expected": "x__"
+  },
+  {
+    "name": "baseName query characters",
+    "input": {
+      "fn": "baseName",
+      "id": "x:a?b=c&d#e%f"
+    },
+    "expected": "x_a_b_c_d_e_f"
+  },
+  {
+    "name": "baseName empty",
+    "input": {
+      "fn": "baseName",
+      "id": ""
+    },
+    "expected": ""
+  }
+]
