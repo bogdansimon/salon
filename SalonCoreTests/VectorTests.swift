@@ -319,3 +319,104 @@ final class SettingsVectorTests: XCTestCase {
         }
     }
 }
+
+// MARK: - Sources area: cache.json (ImageCache) and picker.json (ArtworkPicker.candidateOrder)
+
+/// "FFD8FF" → Data([0xFF, 0xD8, 0xFF]); "" → empty.
+private func vectorHexData(_ hex: String) -> Data {
+    var data = Data()
+    var index = hex.startIndex
+    while index < hex.endIndex {
+        let next = hex.index(index, offsetBy: 2)
+        data.append(UInt8(hex[index..<next], radix: 16)!)
+        index = next
+    }
+    return data
+}
+
+final class CacheVectorTests: XCTestCase {
+    func testCacheVectors() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("salon-cache-vectors-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let cache = ImageCache(directory: directory)
+
+        for c in Vectors.load("cache") {
+            let expected = c.expected as? String
+            switch c.input["fn"] as? String {
+            case "fileExtension":
+                let hex = c.input["hex"] as? String ?? ""
+                XCTAssertEqual(ImageCache.fileExtension(of: vectorHexData(hex)), expected, c.name)
+            case "baseName":
+                let id = c.input["id"] as? String ?? ""
+                XCTAssertEqual(cache.baseName(for: id), expected, c.name)
+            default:
+                XCTFail("\(c.name): unknown fn")
+            }
+        }
+    }
+}
+
+/// A source that only carries the facts candidateOrder reads.
+private struct PickerVectorSource: ArtSource {
+    let id: SourceID
+    let info: SourceInfo
+
+    init(id: String, types: Set<ObjectType>, requiresAPIKey: Bool) {
+        self.id = SourceID(id)
+        self.info = SourceInfo(
+            name: id, shortName: id, supportedTypes: types, hasQualityFlag: false, requiresAPIKey: requiresAPIKey,
+            credit: "", homepage: URL(string: "https://example.org")!, website: URL(string: "https://example.org")!
+        )
+    }
+
+    func randomArtwork(for query: ArtworkQuery) async throws -> Artwork { throw SourceError.noMatchingWorks }
+    func healthCheck(apiKey: String?) async throws {}
+}
+
+final class PickerVectorTests: XCTestCase {
+    func testPickerVectors() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("salon-picker-vectors-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        for c in Vectors.load("picker") {
+            let sourceRows = c.input["sources"] as? [[String: Any]] ?? []
+            let sources: [ArtSource] = sourceRows.map { row in
+                PickerVectorSource(
+                    id: row["id"] as? String ?? "",
+                    types: Set((row["supportedTypes"] as? [String] ?? []).compactMap { ObjectType(rawValue: $0) }),
+                    requiresAPIKey: row["requiresApiKey"] as? Bool ?? false
+                )
+            }
+            let r = c.input["request"] as? [String: Any] ?? [:]
+            func sourceIDs(_ key: String) -> Set<SourceID> { Set((r[key] as? [String] ?? []).map { SourceID($0) }) }
+            var apiKeys: [SourceID: String] = [:]
+            for (key, value) in r["apiKeys"] as? [String: String] ?? [:] { apiKeys[SourceID(key)] = value }
+            let preferred = (r["preferredSource"] as? String).map { SourceID($0) }
+            let request = ArtworkPicker.Request(
+                objectTypes: Set((r["objectTypes"] as? [String] ?? []).compactMap { ObjectType(rawValue: $0) }),
+                highlightsOnly: false,
+                enabledSources: sourceIDs("enabledSources"),
+                excludedIDs: [],
+                apiKeys: apiKeys,
+                preferredSource: preferred,
+                avoidedSources: sourceIDs("avoidedSources"),
+                failingSources: sourceIDs("failingSources")
+            )
+            let picker = ArtworkPicker(sources: sources, http: FixtureHTTPClient(), cache: ImageCache(directory: directory))
+
+            let order = picker.candidateOrder(for: request).map { $0.id.rawValue }
+
+            let expected = c.expected as? [String: Any] ?? [:]
+            // The order is shuffled: compare the eligible set, sorted.
+            XCTAssertEqual(order.sorted(), expected["eligible"] as? [String] ?? ["<missing>"], c.name)
+            if let first = expected["first"] {
+                if let firstID = first as? String {
+                    XCTAssertEqual(order.first, firstID, "\(c.name): preferred source first")
+                } else {
+                    // No preference: the preferred source isn't eligible, so it isn't in the order at all.
+                    XCTAssertFalse(order.contains { $0 == preferred?.rawValue }, "\(c.name): preferred source left out")
+                }
+            }
+        }
+    }
+}

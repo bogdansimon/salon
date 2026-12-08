@@ -435,7 +435,7 @@
     "input": {
       "document": {
         "theme": "dark",
-        "apiKey": "x",
+        "apiKey": "REDACTED",
         "version": 3,
         "highlightsOnly": false
       }
