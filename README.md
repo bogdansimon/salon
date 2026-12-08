@@ -2,7 +2,7 @@
 
 Your desktop as a gallery, hung from the world's open collections.
 
-Salon is a small macOS menu-bar app that sets your desktop wallpaper to a random public-domain artwork once a day (or every 2 days, week or month; or paused). Works come from several museums' open-access APIs. Full information about each work (title, artist, date, museum and a short description) lives in the menu-bar popover, styled like a museum wall label. Nothing is ever drawn on the desktop except the artwork itself.
+Salon is a small macOS menu-bar app (and a Windows tray app) that sets your desktop wallpaper to a random public-domain artwork once a day (or every 2 days, week or month; or paused). Works come from several museums' open-access APIs. Full information about each work (title, artist, date, museum and a short description) lives in the menu-bar popover, styled like a museum wall label. Nothing is ever drawn on the desktop except the artwork itself.
 
 <p>
   <img src="docs/screenshots/popover-light.png" width="300" alt="The museum card in light mode">
@@ -11,7 +11,7 @@ Salon is a small macOS menu-bar app that sets your desktop wallpaper to a random
 
 It's a personal project: no App Store, no notarization, no sandbox. It's the first app in a suite of personal tools under the `xyz.bogdansimon.*` namespace.
 
-A Windows version is being ported (plan: [docs/windows-port.md](docs/windows-port.md)). Both apps implement the same behaviour spec, [docs/behaviour.md](docs/behaviour.md).
+Both apps, macOS and [Windows](#windows), implement the same behaviour spec, [docs/behaviour.md](docs/behaviour.md), and run the same language-neutral test vectors (`SalonCoreTests/Fixtures/Vectors/`) in their test suites, so they can't drift apart silently.
 
 ## What it does
 
@@ -109,6 +109,18 @@ To reset Salon, quit it and delete that folder.
 - Signing settings belong in the gitignored `Local.xcconfig`.
 - A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook (`make hooks`) blocks secrets, keys in URLs, signing team ids and personal home paths.
 
+## Windows
+
+A Windows 10/11 tray app with the same features and design lives in [`windows/`](windows/) (C# / .NET 10, WinUI 3, packaged as MSIX). Every push builds it in GitHub Actions.
+
+To install a test build:
+
+1. Open the latest green **Windows** workflow run under the repository's **Actions** tab (or the latest `win-v*` pre-release) and download the `Salon-Windows-…` artifact.
+2. Unzip it and double-click **`Install.cmd`**, then accept the administrator prompt. It trusts that build's test certificate and installs the package for your processor (x64 or Arm64).
+3. Salon appears in the notification area and hangs its first work within a minute. `Uninstall.cmd` in the same folder removes it.
+
+Requirements: Windows 10 version 1809 or later. The .NET runtime and the Windows App SDK are inside the package. Building, testing and the layout are in [`windows/README.md`](windows/README.md); the port's plan is [`docs/windows-port.md`](docs/windows-port.md).
+
 ## Project layout
 
 ```
@@ -118,6 +130,8 @@ SalonCore/        Framework, no UI: sources, picker, rendering, storage, schedul
 SalonCoreTests/   Unit tests and scrubbed fixtures (no network)
 design/           Source designs (HTML artboards) – the visual source of truth
 scripts/          Fixture recording/scrubbing, icon rendering, git hooks
+windows/          The Windows app: Salon.Core (C#, tested on Linux too), Salon.App (WinUI 3), packaging
+docs/             behaviour.md (the spec both apps implement), the Windows port plan, screenshots
 ```
 
 ## Credits
