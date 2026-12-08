@@ -23,6 +23,13 @@ regex = '''/Users/([A-Za-z0-9._-]+)/'''
 secretGroup = 1
 keywords = ["/users/"]
 
+[[rules]]
+id = "personal-windows-path"
+description = "Absolute personal Windows path"
+regex = '''(?i)[A-Z]:\\Users\\([A-Za-z0-9._ -]+)\\'''
+secretGroup = 1
+keywords = ["\\users\\"]
+
 [allowlist]
 description = "Placeholders and public paging cursors that look like secrets"
 # Rijksmuseum pageToken = base64 of {"token": "https://id.rijksmuseum.nl/<id>"}, a public cursor.
