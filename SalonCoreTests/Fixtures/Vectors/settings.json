@@ -1,0 +1,1732 @@
+[
+  {
+    "name": "empty document gives defaults",
+    "input": {
+      "document": {}
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "full document",
+    "input": {
+      "document": {
+        "avoidDock": false,
+        "avoidMenuBar": false,
+        "cacheLimitMB": 2048,
+        "changeFrequency": "weekly",
+        "changeTime": {
+          "hour": 7,
+          "minute": 45
+        },
+        "highlightsOnly": false,
+        "matMargin": "large",
+        "matStyle": {
+          "custom": {
+            "_0": {
+              "blue": 0.6,
+              "green": 0.4,
+              "red": 0.2
+            }
+          }
+        },
+        "nextShortcut": {
+          "key": "K",
+          "keyCode": 40,
+          "modifiers": 9
+        },
+        "notifyOnChange": true,
+        "objectTypes": [
+          "print",
+          "drawing",
+          "painting"
+        ],
+        "resumeFrequency": "monthly",
+        "sourceEnabled": {
+          "met": false,
+          "rijks": true
+        },
+        "workFit": "fill"
+      }
+    },
+    "expected": {
+      "avoidDock": false,
+      "avoidMenuBar": false,
+      "cacheLimitMB": 2048,
+      "changeFrequency": "weekly",
+      "changeTime": {
+        "hour": 7,
+        "minute": 45
+      },
+      "highlightsOnly": false,
+      "matMargin": "large",
+      "matStyle": {
+        "custom": {
+          "_0": {
+            "red": 0.2,
+            "green": 0.4,
+            "blue": 0.6
+          }
+        }
+      },
+      "nextShortcut": {
+        "key": "K",
+        "keyCode": 40,
+        "modifiers": 9
+      },
+      "notifyOnChange": true,
+      "objectTypes": [
+        "drawing",
+        "painting",
+        "print"
+      ],
+      "resumeFrequency": "monthly",
+      "sourceEnabled": {
+        "met": false,
+        "rijks": true
+      },
+      "workFit": "fill"
+    }
+  },
+  {
+    "name": "legacy alwaysUseMat true means whole work",
+    "input": {
+      "document": {
+        "alwaysUseMat": true
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "whole"
+    }
+  },
+  {
+    "name": "legacy alwaysUseMat false keeps auto",
+    "input": {
+      "document": {
+        "alwaysUseMat": false
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "workFit wins over legacy alwaysUseMat",
+    "input": {
+      "document": {
+        "alwaysUseMat": true,
+        "workFit": "fill"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "fill"
+    }
+  },
+  {
+    "name": "garbage workFit falls back to legacy alwaysUseMat",
+    "input": {
+      "document": {
+        "alwaysUseMat": true,
+        "workFit": "stretch"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "whole"
+    }
+  },
+  {
+    "name": "garbage alwaysUseMat is ignored",
+    "input": {
+      "document": {
+        "alwaysUseMat": "yes"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "empty objectTypes resets to painting",
+    "input": {
+      "document": {
+        "objectTypes": []
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "unknown objectType rejects the whole set",
+    "input": {
+      "document": {
+        "objectTypes": [
+          "painting",
+          "sculpture"
+        ]
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "duplicate objectTypes collapse",
+    "input": {
+      "document": {
+        "objectTypes": [
+          "print",
+          "print",
+          "drawing"
+        ]
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "drawing",
+        "print"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "resumeFrequency never resets to daily",
+    "input": {
+      "document": {
+        "resumeFrequency": "never"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "changeFrequency never is kept",
+    "input": {
+      "document": {
+        "changeFrequency": "never",
+        "resumeFrequency": "weekly"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "never",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "weekly",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "unknown keys are ignored",
+    "input": {
+      "document": {
+        "theme": "dark",
+        "apiKey": "x",
+        "version": 3,
+        "highlightsOnly": false
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": false,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "nextShortcut null means no shortcut",
+    "input": {
+      "document": {
+        "nextShortcut": null
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": null,
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "nextShortcut absent means the platform default",
+    "input": {
+      "document": {
+        "notifyOnChange": true
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": true,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "nextShortcut object",
+    "input": {
+      "document": {
+        "nextShortcut": {
+          "key": "N",
+          "keyCode": 45,
+          "modifiers": 7
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": {
+        "key": "N",
+        "keyCode": 45,
+        "modifiers": 7
+      },
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "nextShortcut with unknown modifier bits keeps them",
+    "input": {
+      "document": {
+        "nextShortcut": {
+          "key": "P",
+          "keyCode": 80,
+          "modifiers": 31
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": {
+        "key": "P",
+        "keyCode": 80,
+        "modifiers": 31
+      },
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage nextShortcut means no shortcut",
+    "input": {
+      "document": {
+        "nextShortcut": "ctrl+n"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": null,
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "nextShortcut missing modifiers means no shortcut",
+    "input": {
+      "document": {
+        "nextShortcut": {
+          "key": "N",
+          "keyCode": 45
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": null,
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "custom mat",
+    "input": {
+      "document": {
+        "matStyle": {
+          "custom": {
+            "_0": {
+              "red": 1,
+              "green": 0.5,
+              "blue": 0
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "custom": {
+          "_0": {
+            "red": 1,
+            "green": 0.5,
+            "blue": 0
+          }
+        }
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "neutral mat",
+    "input": {
+      "document": {
+        "matStyle": {
+          "neutral": {}
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "neutral": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "mat style with an extra unknown key",
+    "input": {
+      "document": {
+        "matStyle": {
+          "neutral": {},
+          "glossy": true
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "neutral": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "mat style with two cases is garbage",
+    "input": {
+      "document": {
+        "matStyle": {
+          "neutral": {},
+          "auto": {}
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "custom mat without a colour is garbage",
+    "input": {
+      "document": {
+        "matStyle": {
+          "custom": {}
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "custom mat with a partial colour is garbage",
+    "input": {
+      "document": {
+        "matStyle": {
+          "custom": {
+            "_0": {
+              "red": 1
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "mat style as a string is garbage",
+    "input": {
+      "document": {
+        "matStyle": "neutral"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "mat style case with a non-object value is garbage",
+    "input": {
+      "document": {
+        "matStyle": {
+          "neutral": true
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage changeFrequency",
+    "input": {
+      "document": {
+        "changeFrequency": "hourly"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "changeFrequency is case-sensitive",
+    "input": {
+      "document": {
+        "changeFrequency": "Weekly"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "changeFrequency as a number is garbage",
+    "input": {
+      "document": {
+        "changeFrequency": 2
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage resumeFrequency",
+    "input": {
+      "document": {
+        "resumeFrequency": 3
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage changeTime",
+    "input": {
+      "document": {
+        "changeTime": "09:00"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "changeTime missing minute is garbage",
+    "input": {
+      "document": {
+        "changeTime": {
+          "hour": 7
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "changeTime",
+    "input": {
+      "document": {
+        "changeTime": {
+          "hour": 22,
+          "minute": 5
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 22,
+        "minute": 5
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage notifyOnChange",
+    "input": {
+      "document": {
+        "notifyOnChange": 1
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage highlightsOnly",
+    "input": {
+      "document": {
+        "highlightsOnly": "false"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage matMargin",
+    "input": {
+      "document": {
+        "matMargin": "huge"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "matMargin none",
+    "input": {
+      "document": {
+        "matMargin": "none"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "matMargin flush is not a raw value",
+    "input": {
+      "document": {
+        "matMargin": "flush"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage avoidDock",
+    "input": {
+      "document": {
+        "avoidDock": null
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage avoidMenuBar",
+    "input": {
+      "document": {
+        "avoidMenuBar": [
+          true
+        ]
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage workFit",
+    "input": {
+      "document": {
+        "workFit": 1
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "workFit is case-sensitive",
+    "input": {
+      "document": {
+        "workFit": "Whole"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage sourceEnabled",
+    "input": {
+      "document": {
+        "sourceEnabled": [
+          "met"
+        ]
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "sourceEnabled with a non-bool value is rejected whole",
+    "input": {
+      "document": {
+        "sourceEnabled": {
+          "met": false,
+          "aic": "no"
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "sourceEnabled with unknown sources is kept",
+    "input": {
+      "document": {
+        "sourceEnabled": {
+          "louvre": true,
+          "met": false
+        }
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {
+        "louvre": true,
+        "met": false
+      },
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage cacheLimitMB string",
+    "input": {
+      "document": {
+        "cacheLimitMB": "1024"
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "fractional cacheLimitMB is garbage",
+    "input": {
+      "document": {
+        "cacheLimitMB": 1024.5
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "negative cacheLimitMB is kept",
+    "input": {
+      "document": {
+        "cacheLimitMB": -5
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": -5,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "null values fall back to defaults",
+    "input": {
+      "document": {
+        "changeFrequency": null,
+        "objectTypes": null,
+        "matStyle": null,
+        "cacheLimitMB": null,
+        "workFit": null
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": "platformDefault",
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "auto"
+    }
+  },
+  {
+    "name": "garbage everywhere",
+    "input": {
+      "document": {
+        "changeFrequency": [],
+        "resumeFrequency": {},
+        "changeTime": 9,
+        "notifyOnChange": "on",
+        "nextShortcut": 5,
+        "objectTypes": "painting",
+        "highlightsOnly": 0,
+        "matStyle": [],
+        "matMargin": 2,
+        "avoidDock": "no",
+        "avoidMenuBar": {},
+        "workFit": false,
+        "alwaysUseMat": true,
+        "sourceEnabled": true,
+        "cacheLimitMB": false
+      }
+    },
+    "expected": {
+      "avoidDock": true,
+      "avoidMenuBar": true,
+      "cacheLimitMB": 1024,
+      "changeFrequency": "daily",
+      "changeTime": {
+        "hour": 9,
+        "minute": 0
+      },
+      "highlightsOnly": true,
+      "matMargin": "none",
+      "matStyle": {
+        "auto": {}
+      },
+      "nextShortcut": null,
+      "notifyOnChange": false,
+      "objectTypes": [
+        "painting"
+      ],
+      "resumeFrequency": "daily",
+      "sourceEnabled": {},
+      "workFit": "whole"
+    }
+  }
+]
