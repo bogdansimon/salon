@@ -1,0 +1,4 @@
+# Windows scripts and text read by Notepad keep CRLF line endings.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+windows/packaging/README.txt text eol=crlf
