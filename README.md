@@ -11,6 +11,8 @@ Salon is a small macOS menu-bar app that sets your desktop wallpaper to a random
 
 It's a personal project: no App Store, no notarization, no sandbox. It's the first app in a suite of personal tools under the `xyz.bogdansimon.*` namespace.
 
+A Windows version is being ported (plan: [docs/windows-port.md](docs/windows-port.md)). Both apps implement the same behaviour spec, [docs/behaviour.md](docs/behaviour.md).
+
 ## What it does
 
 - **A new work every day, 2 days, week or month** at a time you choose, or never (paused). The count restarts when you change the work by hand. It also checks at launch and on wake, so a closed lid never means a skipped change. If you're offline, the current wallpaper stays and Salon retries with backoff (15 min, 30 min, 1 h, … up to 4 h).
