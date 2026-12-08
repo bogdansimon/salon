@@ -137,6 +137,7 @@ try {
             -p:AppxPackageSigningEnabled=false `
             -p:UapAppxPackageBuildMode=SideloadOnly `
             -p:AppxBundle=Never `
+            -p:AppxSymbolPackageEnabled=false `
             "-p:AppxPackageDir=$packageDir"
         if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $platform (exit $LASTEXITCODE)." }
 
