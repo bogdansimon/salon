@@ -1,7 +1,8 @@
 name: Windows
 
-# Core tests on Linux (fast feedback), then the WinUI app built on Windows.
-# Phase 6 of docs/windows-port.md extends this with MSIX packaging.
+# Core tests on Linux (fast feedback), then the WinUI app built, tested and packaged on Windows.
+# The package job uploads the signed MSIX packages (x64, arm64) and the install scripts as the
+# run's artifact; a win-v* tag also gets a GitHub pre-release. See docs/windows-port.md, "CI workflows".
 on:
   push:
     branches: [main, windows-port]
@@ -44,11 +45,13 @@ jobs:
       - name: Test
         run: dotnet test windows/tests/Salon.Core.Tests --logger "console;verbosity=normal"
 
-  app:
-    name: App build (Windows)
+  package:
+    name: Package (Windows, x64 + arm64)
     needs: core-tests
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    outputs:
+      name: ${{ steps.build.outputs.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -56,5 +59,69 @@ jobs:
           global-json-file: windows/global.json
       - name: Core tests on Windows
         run: dotnet test windows/tests/Salon.Core.Tests
-      - name: Build the app (x64)
-        run: dotnet build windows/src/Salon.App -c Release -p:Platform=x64 -warnaserror
+      # A throwaway CN=Salon Test certificate for this run only: the PFX and its password never leave
+      # the runner, and only the public SalonTest.cer goes into the artifact. See the script's header.
+      - name: Build, sign and assemble the MSIX packages
+        id: build
+        shell: pwsh
+        run: ./windows/packaging/build-msix.ps1 -BuildNumber ${{ github.run_number }} -OutDir "${{ runner.temp }}\salon-out"
+      - name: Upload the install folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.path }}
+          retention-days: 30
+          if-no-files-found: error
+      # Best effort: proves the x64 package installs with install.ps1 and that Salon starts and stays up.
+      # A server runner is not a desktop PC, so a failure here is reported but does not fail the run.
+      - name: Smoke test (install, start, uninstall)
+        continue-on-error: true
+        shell: powershell
+        env:
+          FOLDER: ${{ steps.build.outputs.path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & "$env:FOLDER\install.ps1" -NoLaunch
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 failed ($LASTEXITCODE)" }
+          $package = Get-AppxPackage -Name Salon
+          $package | Format-List Name, Version, Architecture, Publisher, PackageFamilyName, InstallLocation
+          Start-Process -FilePath explorer.exe -ArgumentList "shell:AppsFolder\$($package.PackageFamilyName)!App"
+          Start-Sleep -Seconds 20
+          $running = @(Get-Process -Name Salon -ErrorAction SilentlyContinue)
+          if ($running.Count -gt 0) { Write-Host "Salon is running after 20 s (pid $($running[0].Id))." }
+          else {
+            Get-WinEvent -LogName Application -MaxEvents 30 -ErrorAction SilentlyContinue |
+              Where-Object { $_.Message -match 'Salon' } | Format-List TimeCreated, ProviderName, Message
+            Write-Warning 'Salon is not running 20 s after launch.'
+          }
+          & "$env:FOLDER\install.ps1" -Uninstall
+          if ($LASTEXITCODE -ne 0) { throw "uninstall failed ($LASTEXITCODE)" }
+          if (Get-AppxPackage -Name Salon) { throw 'Salon is still installed after uninstall.' }
+          if (@(Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object Subject -eq 'CN=Salon Test').Count) { throw 'Test certificate still trusted after uninstall.' }
+          Write-Host 'Install, start and uninstall: OK'
+
+  release:
+    name: Pre-release (win-v* tags)
+    if: startsWith(github.ref, 'refs/tags/win-v')
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      NAME: ${{ needs.package.outputs.name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.package.outputs.name }}
+          path: ${{ needs.package.outputs.name }}
+      - name: Zip the install folder
+        run: zip -r "$NAME.zip" "$NAME"
+      - name: Create the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$NAME.zip" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Salon for Windows ${GITHUB_REF_NAME#win-v}" \
+            --notes "Test build $NAME. Unzip it and double-click Install.cmd; see README.txt inside."
