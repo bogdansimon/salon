@@ -131,6 +131,10 @@ try {
         $packageDir = Join-Path $work "packages\$platform\"
 
         Write-Step "Building the $platform MSIX"
+        # No symbols package (.appxsym): a sideloaded test build doesn't need one. The packaging targets
+        # still look for mspdbcmf.exe (a Visual Studio C++ tool) and warn when it is missing, which
+        # -warnaserror turns into an error, so give them a path: the probe is skipped and, as the file
+        # doesn't exist, so is the symbols package. The PDBs stay out of the MSIX either way.
         & dotnet build $AppDir -c $Configuration "-p:Platform=$msbuildPlatform" "-p:RuntimeIdentifier=win-$platform" `
             -warnaserror `
             -p:GenerateAppxPackageOnBuild=true `
@@ -138,6 +142,7 @@ try {
             -p:UapAppxPackageBuildMode=SideloadOnly `
             -p:AppxBundle=Never `
             -p:AppxSymbolPackageEnabled=false `
+            -p:MsPdbCmfExeFullpath=no-symbols-package `
             "-p:AppxPackageDir=$packageDir"
         if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $platform (exit $LASTEXITCODE)." }
 
