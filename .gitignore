@@ -43,3 +43,4 @@ AppPackages/
 BundleArtifacts/
 *.pfx
 *.cer
+artifacts/
