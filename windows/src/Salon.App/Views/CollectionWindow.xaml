@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    History and saved works (design/History, design/HistoryEmpty): a gallery newest first, grouped by month,
+    an All / Saved switch, a search, and an inspector for the selected work.
+-->
+<Window
+    x:Class="Salon.App.Views.CollectionWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:Salon.App.Views.Components"
+    xmlns:views="using:Salon.App.Views">
+
+    <Grid x:Name="Root" Background="{ThemeResource SalonPaperBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Toolbar: the All / Saved switch in the middle, the search on the right. -->
+        <Grid
+            Grid.ColumnSpan="2"
+            Padding="16,0,16,0"
+            Background="{ThemeResource SalonChromeBrush}"
+            BorderBrush="{ThemeResource SalonRuleBrush}"
+            BorderThickness="0,0,0,1">
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource SalonSegmentTrackStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="2" AutomationProperties.Name="Show">
+                    <RadioButton x:Name="AllFilter" GroupName="CollectionFilter" IsChecked="True" Style="{StaticResource SalonSegmentStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="All" />
+                            <TextBlock x:Name="AllCount" Foreground="{ThemeResource SalonInk3Brush}" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="SavedFilter" GroupName="CollectionFilter" Style="{StaticResource SalonSegmentStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Saved" />
+                            <TextBlock x:Name="SavedCount" Foreground="{ThemeResource SalonInk3Brush}" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                Width="220"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                PlaceholderText="Title, artist, museum"
+                QueryIcon="Find"
+                AutomationProperties.Name="Search collection" />
+        </Grid>
+
+        <!-- The gallery. -->
+        <GridView
+            x:Name="Gallery"
+            Grid.Row="1"
+            Padding="32,26,32,26"
+            IsItemClickEnabled="True"
+            SelectionMode="None"
+            TabNavigation="Once">
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem" BasedOn="{StaticResource DefaultGridViewItemStyle}">
+                    <Setter Property="Margin" Value="0,0,24,26" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Top" />
+                </Style>
+            </GridView.ItemContainerStyle>
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="views:CollectionTile">
+                    <StackPanel Width="152" Spacing="9" ToolTipService.ToolTip="Double-click to view full size">
+                        <Grid Height="{StaticResource SalonTileMatHeight}" Background="{ThemeResource SalonMatTileBrush}" CornerRadius="{StaticResource SalonRadiusTileMat}">
+                            <Image
+                                MaxWidth="{StaticResource SalonTileWorkMax}"
+                                MaxHeight="{StaticResource SalonTileWorkMax}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Source="{x:Bind Thumbnail, Mode=OneWay}"
+                                Stretch="Uniform" />
+                            <FontIcon
+                                FontSize="16"
+                                Foreground="{ThemeResource SalonInk3Brush}"
+                                Glyph="&#xE91B;"
+                                Visibility="{x:Bind MissingVisibility, Mode=OneWay}" />
+                            <Border
+                                BorderBrush="{x:Bind OutlineBrush, Mode=OneWay}"
+                                BorderThickness="2"
+                                CornerRadius="{StaticResource SalonRadiusTileMat}" />
+                        </Grid>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource SalonTileTitleTextStyle}" Text="{x:Bind Title, Mode=OneWay}" />
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Path
+                                    Width="9"
+                                    Height="11"
+                                    VerticalAlignment="Center"
+                                    Data="M0,0 L7,0 L7,11 L3.5,8.3 L0,11 Z"
+                                    Fill="{x:Bind KeptBrush, Mode=OneWay}"
+                                    Visibility="{x:Bind KeptVisibility, Mode=OneWay}"
+                                    AutomationProperties.Name="Saved" />
+                                <TextBlock Style="{StaticResource SalonTileArtistTextStyle}" Text="{x:Bind Subtitle, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+            <GridView.GroupStyle>
+                <GroupStyle HidesIfEmpty="True">
+                    <GroupStyle.HeaderContainerStyle>
+                        <Style TargetType="GridViewHeaderItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0,8,24,18" />
+                        </Style>
+                    </GroupStyle.HeaderContainerStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate x:DataType="views:CollectionMonth">
+                            <Grid
+                                MinWidth="660"
+                                Padding="0,0,0,8"
+                                BorderBrush="{ThemeResource SalonRuleBrush}"
+                                BorderThickness="0,0,0,1">
+                                <TextBlock Style="{StaticResource SalonSectionTextStyle}" Text="{x:Bind Title}" />
+                                <TextBlock
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Style="{StaticResource SalonLabelTextStyle}"
+                                    Text="{x:Bind CountText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </GridView.GroupStyle>
+        </GridView>
+
+        <!-- The empty state. -->
+        <StackPanel
+            x:Name="EmptyView"
+            Grid.Row="1"
+            MaxWidth="380"
+            Padding="{StaticResource SalonSpaceEmpty}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="22"
+            Visibility="Collapsed">
+            <Canvas Width="148" Height="120" HorizontalAlignment="Center" Opacity="0.7">
+                <Path Data="M74,4 L34,30 M74,4 L114,30" Stroke="{ThemeResource SalonInk3Brush}" StrokeThickness="1" />
+                <Ellipse Canvas.Left="71.8" Canvas.Top="1.8" Width="4.4" Height="4.4" Fill="{ThemeResource SalonInk3Brush}" />
+                <Border
+                    Canvas.Left="14"
+                    Canvas.Top="30"
+                    Width="120"
+                    Height="90"
+                    Padding="9"
+                    BorderBrush="{ThemeResource SalonInk3Brush}"
+                    BorderThickness="1">
+                    <Border BorderBrush="{ThemeResource SalonRuleBrush}" BorderThickness="1" />
+                </Border>
+            </Canvas>
+            <StackPanel Spacing="{StaticResource SalonSpaceGroup}">
+                <TextBlock x:Name="EmptyCaption" HorizontalAlignment="Center" Style="{StaticResource SalonLabelTextStyle}" />
+                <TextBlock
+                    x:Name="EmptyTitle"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource SalonEmptyTitleTextStyle}"
+                    TextAlignment="Center" />
+                <TextBlock x:Name="EmptyMessage" Style="{StaticResource SalonEmptyBodyTextStyle}" TextAlignment="Center" />
+            </StackPanel>
+            <Button x:Name="BrowseAllButton" HorizontalAlignment="Center" Content="Browse All Works" />
+        </StackPanel>
+
+        <!-- The inspector. -->
+        <Grid
+            x:Name="Inspector"
+            Grid.Row="1"
+            Grid.Column="1"
+            Width="{StaticResource SalonInspectorWidth}"
+            Background="{ThemeResource SalonSurfaceBrush}"
+            BorderBrush="{ThemeResource SalonRuleBrush}"
+            BorderThickness="1,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="248" /> <!-- SalonInspectorPlate: a GridLength can't take an x:Double resource -->
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Background="{ThemeResource SalonMatTileBrush}">
+                <components:ArtworkPlate x:Name="InspectorPlate" />
+            </Grid>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <components:WallLabel x:Name="InspectorLabel" Padding="22,18,22,18" />
+            </ScrollViewer>
+            <StackPanel
+                Grid.Row="2"
+                Padding="22,14,22,18"
+                BorderBrush="{ThemeResource SalonRuleBrush}"
+                BorderThickness="0,1,0,0"
+                Spacing="10">
+                <StackPanel x:Name="KeptLine" Orientation="Horizontal" Spacing="6">
+                    <Path
+                        x:Name="KeptIcon"
+                        Width="9"
+                        Height="11"
+                        VerticalAlignment="Center"
+                        Data="M0,0 L7,0 L7,11 L3.5,8.3 L0,11 Z" />
+                    <TextBlock x:Name="KeptText" VerticalAlignment="Center" Style="{StaticResource SalonMetadataTextStyle}" />
+                </StackPanel>
+                <Grid ColumnSpacing="{StaticResource SalonSpaceGroup}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button
+                        x:Name="SetWallpaperButton"
+                        HorizontalAlignment="Stretch"
+                        Content="Set as Wallpaper"
+                        Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="KeepButton" Grid.Column="1" HorizontalAlignment="Stretch" />
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

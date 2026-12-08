@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Click, then press the new shortcut. Esc cancels, Delete or Backspace clears. -->
+<UserControl
+    x:Class="Salon.App.Views.Components.ShortcutRecorder"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SalonSpaceGroup}">
+        <Button x:Name="RecordButton" MinWidth="150" AutomationProperties.Name="Next work shortcut" />
+        <Button
+            x:Name="ClearButton"
+            Width="28"
+            Height="28"
+            Padding="0"
+            Foreground="{ThemeResource SalonInk3Brush}"
+            Style="{StaticResource SalonPlainButtonStyle}"
+            ToolTipService.ToolTip="Clear shortcut"
+            AutomationProperties.Name="Clear shortcut">
+            <FontIcon FontSize="10" Glyph="&#xE711;" />
+        </Button>
+    </StackPanel>
+</UserControl>

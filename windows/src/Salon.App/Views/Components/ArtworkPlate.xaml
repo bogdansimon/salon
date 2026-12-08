@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A work on its plate (ArtworkImage + PreviewableArtwork): fitted inside a maximum size, never cropped or
+    rounded, with the UI shadow. Clicking it opens the cached original full size; a small badge on hover says so.
+    The plate's own background (mat) is set by the parent.
+-->
+<UserControl
+    x:Class="Salon.App.Views.Components.ArtworkPlate"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Button
+        x:Name="PlateButton"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Padding="0"
+        Background="Transparent"
+        BorderThickness="0"
+        CornerRadius="0"
+        Style="{StaticResource SalonPlainButtonStyle}"
+        ToolTipService.ToolTip="View full size"
+        AutomationProperties.Name="View full size">
+        <Grid>
+            <Grid x:Name="WorkFrame" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border x:Name="ShadowHost" />
+                <Image x:Name="Work" Stretch="Uniform" />
+            </Grid>
+
+            <!-- The stand-in when the image isn't cached (evicted from an old history item). -->
+            <Border
+                x:Name="Missing"
+                BorderBrush="{ThemeResource SalonRuleBrush}"
+                BorderThickness="1"
+                Visibility="Collapsed">
+                <FontIcon
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="{ThemeResource SalonInk3Brush}"
+                    Glyph="&#xE91B;"
+                    AutomationProperties.Name="Image not cached" />
+            </Border>
+
+            <Border
+                x:Name="Badge"
+                Margin="8"
+                Padding="6"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="#80000000"
+                CornerRadius="6"
+                IsHitTestVisible="False"
+                Visibility="Collapsed">
+                <FontIcon FontSize="11" Foreground="White" Glyph="&#xE740;" />
+            </Border>
+        </Grid>
+    </Button>
+</UserControl>
