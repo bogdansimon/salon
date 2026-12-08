@@ -10,6 +10,7 @@ namespace Salon.Core.Models;
 /// "Danish, born 1843"                         → "born 1843", "Danish"
 /// "Flemish, active 1620–1650"                 → "active 1620–1650", "Flemish"
 /// "Dutch, ca. 1600–1650"                      → "c. 1600–1650", "Dutch"
+/// "Canadian, 1850–1920"                       → "1850–1920", "Canadian"
 /// "French"                                    → null, "French"
 /// </code></summary>
 public sealed partial record ArtistDetails
@@ -49,9 +50,27 @@ public sealed partial record ArtistDetails
         // Swift's split(separator:) omits empty pieces.
         var firstPart = text[..prefixLength].Split(',', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
         var head = Text.Clean(firstPart);
-        if (head is not null && !DateWords.Any(word => head.ToLowerInvariant().StartsWith(word, StringComparison.Ordinal)))
+        if (head is not null && !StartsWithDateWord(head))
             Nationality = head;
     }
+
+    /// <summary>Whether <paramref name="head"/> opens with a whole date word: "ca. 1600", "ca",
+    /// "born Paris", "fl.1620" do; "Canadian", "Catalan", "Cambodian" don't — the word must not
+    /// run on into more letters.</summary>
+    private static bool StartsWithDateWord(string head)
+    {
+        var lower = head.ToLowerInvariant();
+        return DateWords.Any(word =>
+            lower.StartsWith(word, StringComparison.Ordinal)
+            && (lower.Length == word.Length || !IsLetterOrMark(lower, word.Length)));
+    }
+
+    // Swift's Character.isLetter looks at the whole grapheme, so a letter's combining marks count too.
+    private static bool IsLetterOrMark(string s, int index) =>
+        char.IsLetter(s, index) || char.GetUnicodeCategory(s, index) is
+            System.Globalization.UnicodeCategory.NonSpacingMark
+            or System.Globalization.UnicodeCategory.SpacingCombiningMark
+            or System.Globalization.UnicodeCategory.EnclosingMark;
 
     [GeneratedRegex(@"\b(c\.|ca\.?|circa|about)\s*\d")]
     private static partial Regex Circa();

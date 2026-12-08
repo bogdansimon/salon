@@ -272,9 +272,11 @@ Source: `SalonCore/Support/Text.swift`, `SalonCore/Models/ArtistDetails.swift`
   | `Danish, born 1843` | `born 1843` | `Danish` |
   | `Flemish, active 1620–1650` | `active 1620–1650` | `Flemish` |
   | `Dutch, ca. 1600–1650` | `c. 1600–1650` | `Dutch` |
+  | `Canadian, 1850–1920` | `1850–1920` | `Canadian` |
+  | `ca. 1600–1650` | `c. 1600–1650` | none |
   | `French` | none | `French` |
 
-  The full rules are in the file, including the `died` and `fl.` forms and the date words that are never treated as a nationality.
+  The full rules are in the file, including the `died` and `fl.` forms and the date words that are never treated as a nationality. A date word only counts as a whole word (`ca`, `ca.`, `ca 1600`), so nationalities that merely begin with the same letters (`Canadian`, `Catalan`) are kept.
 
 ---
 

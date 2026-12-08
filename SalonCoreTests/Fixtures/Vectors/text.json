@@ -540,13 +540,112 @@
     }
   },
   {
-    "name": "artistDetails: ca prefix also hides Canadian",
+    "name": "artistDetails: Canadian is a nationality, not ca",
     "input": {
       "fn": "artistDetails",
       "value": "Canadian, 1850–1920"
     },
     "expected": {
       "lifespan": "1850–1920",
+      "nationality": "Canadian"
+    }
+  },
+  {
+    "name": "artistDetails: Catalan is a nationality, not ca",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Catalan, active 1400–1450"
+    },
+    "expected": {
+      "lifespan": "active 1400–1450",
+      "nationality": "Catalan"
+    }
+  },
+  {
+    "name": "artistDetails: Cambodian alone is a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "Cambodian"
+    },
+    "expected": {
+      "lifespan": null,
+      "nationality": "Cambodian"
+    }
+  },
+  {
+    "name": "artistDetails: ca. as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "ca. 1600–1650"
+    },
+    "expected": {
+      "lifespan": "c. 1600–1650",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: ca as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "ca 1600"
+    },
+    "expected": {
+      "lifespan": "c. 1600",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: circa as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "circa 1600"
+    },
+    "expected": {
+      "lifespan": "c. 1600",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: c. alone as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "c. 1600"
+    },
+    "expected": {
+      "lifespan": "c. 1600",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: born as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "born 1843"
+    },
+    "expected": {
+      "lifespan": "born 1843",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: fl. as the first word is not a nationality",
+    "input": {
+      "fn": "artistDetails",
+      "value": "fl. 1620"
+    },
+    "expected": {
+      "lifespan": "active 1620",
+      "nationality": null
+    }
+  },
+  {
+    "name": "artistDetails: fl. without a space as the first word",
+    "input": {
+      "fn": "artistDetails",
+      "value": "fl.1620"
+    },
+    "expected": {
+      "lifespan": "active 1620",
       "nationality": null
     }
   },
