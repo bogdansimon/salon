@@ -1,0 +1,60 @@
+name: Windows
+
+# Core tests on Linux (fast feedback), then the WinUI app built on Windows.
+# Phase 6 of docs/windows-port.md extends this with MSIX packaging.
+on:
+  push:
+    branches: [main, windows-port]
+    tags: ["win-v*"]
+    paths:
+      - "windows/**"
+      - "SalonCoreTests/Fixtures/**"
+      - "docs/behaviour.md"
+      - ".github/workflows/windows.yml"
+  pull_request:
+    branches: [main, windows-port]
+    paths:
+      - "windows/**"
+      - "SalonCoreTests/Fixtures/**"
+      - "docs/behaviour.md"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  core-tests:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: windows/global.json
+      - name: Test
+        run: dotnet test windows/tests/Salon.Core.Tests --logger "console;verbosity=normal"
+
+  app:
+    name: App build (Windows)
+    needs: core-tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: windows/global.json
+      - name: Core tests on Windows
+        run: dotnet test windows/tests/Salon.Core.Tests
+      - name: Build the app (x64)
+        run: dotnet build windows/src/Salon.App -c Release -p:Platform=x64 -warnaserror
