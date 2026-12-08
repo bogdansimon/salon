@@ -5,7 +5,7 @@ name: Windows
 # run's artifact; a win-v* tag also gets a GitHub pre-release. See docs/windows-port.md, "CI workflows".
 on:
   push:
-    branches: [main, windows-port]
+    branches: [main, windows-port, "claude/**"]
     tags: ["win-v*"]
     paths:
       - "windows/**"

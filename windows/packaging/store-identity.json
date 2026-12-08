@@ -1,7 +1,7 @@
 {
-  "comment": "The Microsoft Store identity from Partner Center > Salon > Product management > Product identity. These values are public (every package carries them). While name is empty, CI builds no Store package.",
-  "name": "",
-  "publisher": "",
-  "publisherDisplayName": "",
-  "displayName": ""
+  "comment": "The Microsoft Store identity from Partner Center > Salon Wallpaper > Product management > Product identity. These values are public (every package carries them). While name is empty, CI builds no Store package.",
+  "name": "BogdanSimon.SalonWallpaper",
+  "publisher": "CN=764A617D-C77B-4454-B0A0-9E2CB0FFAF4E",
+  "publisherDisplayName": "Bogdan Simon",
+  "displayName": "Salon Wallpaper"
 }
