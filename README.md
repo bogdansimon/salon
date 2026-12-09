@@ -113,7 +113,9 @@ To reset Salon, quit it and delete that folder.
 
 A Windows 10/11 tray app with the same features and design lives in [`windows/`](windows/) (C# / .NET 10, WinUI 3, packaged as MSIX). Every push builds it in GitHub Actions.
 
-To install a test build:
+To install it on a PC with **Smart App Control** on, use the hidden Microsoft Store listing: press Windows + R, paste `ms-windows-store://pdp/?productid=9PHVZZFCXXQL` and press Enter, then select **Get**. The Store signs the package, so Windows trusts it. How the listing was set up and how to publish an update: [docs/store-listing.md](docs/store-listing.md).
+
+To install a test build (blocked by Smart App Control, which allows only trusted signatures):
 
 1. Open the latest green **Windows** workflow run under the repository's **Actions** tab (or the latest `win-v*` pre-release) and download the `Salon-Windows-…` artifact.
 2. Unzip it and double-click **`Install.cmd`**, then accept the administrator prompt. It trusts that build's test certificate and installs the package for your processor (x64 or Arm64).
