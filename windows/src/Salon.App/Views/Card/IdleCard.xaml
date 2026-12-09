@@ -9,6 +9,9 @@
         <Grid Height="{StaticResource SalonCardPlateHeight}" Background="{ThemeResource SalonMatBrush}">
             <components:ArtworkPlate x:Name="Plate" />
         </Grid>
-        <components:WallLabel x:Name="Label" Padding="{StaticResource SalonCardPadding}" />
+        <!-- A UserControl ignores its own Padding (its template has no ContentPresenter margin): pad a Border. -->
+        <Border Padding="{StaticResource SalonCardPadding}">
+            <components:WallLabel x:Name="Label" />
+        </Border>
     </StackPanel>
 </UserControl>
