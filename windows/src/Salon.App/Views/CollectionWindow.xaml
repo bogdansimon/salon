@@ -141,7 +141,7 @@
             x:Name="EmptyView"
             Grid.Row="1"
             MaxWidth="380"
-            Padding="{StaticResource SalonSpaceEmpty}"
+            Padding="40"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             Spacing="22"
@@ -190,7 +190,9 @@
                 <components:ArtworkPlate x:Name="InspectorPlate" />
             </Grid>
             <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <components:WallLabel x:Name="InspectorLabel" Padding="22,18,22,18" />
+                <Border Padding="22,18,22,18">
+                    <components:WallLabel x:Name="InspectorLabel" />
+                </Border>
             </ScrollViewer>
             <StackPanel
                 Grid.Row="2"
